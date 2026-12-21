@@ -1,0 +1,1019 @@
+/* @settings
+name: Islands 2.0
+id: islands-v2
+collapsed: false
+settings:
+  - id: islands-layout
+    title: Цвет и панели
+    type: heading
+    level: 1
+    collapsed: false
+  - id: islands-accent
+    title: Акцент
+    type: class-select
+    default: islands-blue
+    options:
+      - {label: Original Blue, value: islands-blue}
+      - {label: Mint, value: islands-mint}
+      - {label: Свой цвет, value: islands-custom}
+  - id: islands-color
+    title: Свой цвет
+    description: Яркость акцента подстраивается под фон.
+    type: variable-themed-color
+    format: hex
+    default-light: '#145a8c'
+    default-dark: '#79baff'
+  - id: islands-density
+    title: Плотность интерфейса
+    type: class-select
+    default: islands-normal
+    options:
+      - {label: Компактная, value: islands-compact}
+      - {label: Обычная, value: islands-normal}
+      - {label: Просторная, value: islands-comfortable}
+  - id: islands-radius
+    title: Радиус углов, пикс.
+    type: variable-number-slider
+    default: 24
+    min: 8
+    max: 32
+    step: 1
+    format: px
+  - id: islands-gap
+    title: Отступ между панелями, пикс.
+    type: variable-number-slider
+    default: 12
+    min: 0
+    max: 16
+    step: 1
+    format: px
+  - id: islands-glass
+    title: Яркость бликов, %
+    type: variable-number-slider
+    default: 75
+    min: 0
+    max: 100
+    step: 5
+  - id: islands-editor
+    title: Заметки и навигация
+    type: heading
+    level: 1
+    collapsed: false
+  - id: islands-path
+    title: Путь к заметке
+    type: class-select
+    default: islands-hover
+    options:
+      - {label: Всегда, value: islands-always}
+      - {label: При наведении, value: islands-hover}
+      - {label: Скрыт, value: islands-hidden}
+  - id: islands-files
+    title: Иконки файлов и папок
+    type: class-toggle
+    default: true
+  - id: islands-headings
+    title: Цветные заголовки
+    type: class-toggle
+    default: true
+  - id: islands-line
+    title: Подсветка текущей строки
+    type: class-toggle
+    default: true
+  - id: islands-motion-group
+    title: Свет и движение
+    type: heading
+    level: 1
+    collapsed: false
+  - id: islands-motion
+    title: Анимации
+    type: class-select
+    default: islands-full
+    options:
+      - {label: Выключены, value: islands-off}
+      - {label: Сдержанные, value: islands-subtle}
+      - {label: Полные, value: islands-full}
+  - id: islands-aurora
+    title: Aurora
+    description: Свет движется по краям панелей в полном режиме.
+    type: class-toggle
+    default: true
+  - id: islands-glow
+    title: Свечение иконок
+    type: class-toggle
+    default: true
+*/
+
+/* Islands 2.0 • palette and standalone defaults */
+.theme-dark {
+  --is-sea: #121216;
+  --is-panel: #181a1d;
+  --is-dock: #141519;
+  --is-rim: 255 255 255;
+  --is-low: 255 255 255;
+  --is-line: #252629;
+  --is-match: #32593d;
+  --is-hit: #a7d971;
+  --is-button: #669bff;
+  --is-ink: #101520;
+  --is-glint: #a28bff;
+  --is-shadow: 0 3px 6px #0003;
+  --is-mint: #55e5b3;
+  --is-gold: #e69d79;
+  --is-blue: #79baff;
+  --background-primary-alt: #16191e;
+  --background-secondary-alt: #14171b;
+  --background-modifier-border: #343940;
+  --background-modifier-hover: #ffffff0b;
+  --text-normal: #d3d6dc;
+  --text-muted: #a4aab4;
+  --text-faint: #858d99;
+  --code-comment: #9096a1;
+  --code-keyword: #ffa776;
+  --code-string: #8bc986;
+  --code-value: #e2a8d1;
+  --code-function: #ffd18e;
+  --code-property: #83caff;
+  --scrollbar-thumb-bg: #ffffff24;
+  --scrollbar-active-thumb-bg: #ffffff45;
+  --text-selection: #43584e99;
+}
+
+.theme-light {
+  --is-sea: #e2e7ec;
+  --is-panel: #fbfcfe;
+  --is-dock: #eff3f7;
+  --is-rim: 255 255 255;
+  --is-low: 35 62 90;
+  --is-line: #edf2f8;
+  --is-match: #cfebd3;
+  --is-hit: #367447;
+  --is-button: #175f9f;
+  --is-ink: white;
+  --is-glint: #7746ac;
+  --is-shadow: 0 2px 6px #22395712;
+  --is-mint: #005e46;
+  --is-gold: #854b08;
+  --is-blue: #145a8c;
+  --text-normal: #202934;
+  --text-muted: #485768;
+  --text-faint: #586778;
+  --code-comment: #586778;
+  --code-keyword: #983d62;
+  --code-string: #276439;
+  --code-value: #70419b;
+  --code-function: #83470b;
+  --code-property: var(--is-blue);
+  --background-primary-alt: #eef2f6;
+  --background-secondary-alt: #e8edf2;
+  --background-modifier-border: #c6d0db;
+  --background-modifier-hover: #26466a0e;
+  --scrollbar-thumb-bg: #53677d73;
+  --scrollbar-active-thumb-bg: #53677db3;
+  --text-selection: #328be324;
+}
+
+body.theme-light {
+  --table-border-color: #acbbca;
+  --table-header-background: #e5ecf3;
+  --nav-indentation-guide-color: #bfccd8;
+}
+
+body.theme-light:not(.is-mobile) .status-bar {
+  opacity: 1;
+}
+
+
+body {
+  --islands-gap: 12px;
+  --islands-radius: 24px;
+  --islands-glass: 75;
+  --is-gap: calc(var(--islands-gap) / 2);
+  --is-radius: var(--islands-radius);
+  --is-strength: calc(var(--islands-glass) / 100);
+  --is-edge: inset 0 1px 0 rgb(var(--is-rim) / calc(.14 * var(--is-strength))),
+             inset 1px 0 0 rgb(var(--is-rim) / calc(.08 * var(--is-strength))),
+             inset -1px -1px 0 rgb(var(--is-low) / calc(.06 * var(--is-strength)));
+  --is-accent: var(--is-blue);
+  --color-accent: var(--is-button);
+  --color-accent-1: var(--is-button);
+  --color-accent-2: var(--is-accent);
+  --is-wash: color-mix(in srgb, var(--is-accent) 10%, var(--is-panel));
+  --background-modifier-active-hover: var(--is-wash);
+  --interactive-accent: var(--is-button);
+  --interactive-accent-hover: color-mix(in srgb, var(--is-button) 85%, var(--text-normal));
+  --text-on-accent: var(--is-ink);
+  --background-modifier-border-focus: var(--is-accent);
+  --slider-fill-background: var(--is-button);
+  --input-focus-border-color: var(--is-accent);
+  --font-interface-theme: "Bear Sans UI", "Noto Sans", -apple-system, sans-serif;
+  --is-heading: "Bear Sans UI Heading", "Avenir Next", var(--font-interface);
+  --h1-font: var(--is-heading);
+  --h2-font: var(--is-heading);
+  --h3-font: var(--is-heading);
+  --inline-title-font: var(--is-heading);
+  --is-row: 4px;
+  --nav-tag-background: var(--is-wash);
+  --nav-tag-radius: 5px;
+  --nav-tag-color: var(--text-muted);
+  --nav-tag-color-hover: var(--text-normal);
+  --nav-tag-color-active: var(--is-accent);
+  --is-tool-gap: 5px;
+  --nav-item-padding: var(--is-row) 9px;
+  --nav-item-size: 13px;
+  --nav-item-children-padding-start: 16px;
+  --input-radius: 12px;
+  --search-input-radius: 12px;
+  --checkbox-radius: 5px;
+  --checkbox-border-color: var(--text-faint);
+  --blockquote-font-style: italic;
+  --blockquote-color: var(--text-muted);
+  --tag-radius: 99px;
+  --tag-padding-x: .55em;
+  --tag-padding-y: .12em;
+  --background-primary: var(--is-panel);
+  --background-secondary: var(--is-panel);
+  --text-accent: var(--is-accent);
+  --text-accent-hover: color-mix(in srgb, var(--is-accent), var(--text-normal) 35%);
+  --link-color: var(--is-accent);
+  --link-external-color: var(--is-blue);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --tag-color: var(--is-accent);
+  --tag-background: color-mix(in srgb, var(--is-accent) 10%, transparent);
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-marker-color: var(--text-on-accent);
+  --blockquote-border-color: var(--is-gold);
+  --code-normal: var(--code-string);
+  --code-background: var(--background-primary-alt);
+  --code-radius: 9px;
+  --font-monospace-theme: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  --inline-title-size: 1.85em;
+  --inline-title-weight: 650;
+  --h1-size: 1.6em;
+  --h2-size: 1.34em;
+  --h3-size: 1.16em;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --line-height-normal: 1.8;
+  --table-header-background: var(--background-primary-alt);
+  --table-border-color: var(--background-modifier-border);
+  --nav-item-radius: 6px;
+  --nav-item-color: var(--text-normal);
+  --nav-item-color-active: var(--is-accent);
+  --nav-item-background-active: var(--background-modifier-active-hover);
+  --nav-indentation-guide-color: var(--background-modifier-border);
+  --icon-color-active: var(--is-accent);
+  --list-marker-color: var(--is-gold);
+  --modal-radius: 14px;
+  --prompt-radius: 14px;
+  --menu-radius: 12px;
+  --radius-s: 6px;
+  --radius-m: 9px;
+  --radius-l: 14px;
+  --scrollbar-bg: transparent;
+}
+
+body:not(.is-mobile) {
+  --titlebar-background: var(--is-sea);
+  --titlebar-background-focused: var(--is-sea);
+  --tab-container-background: var(--is-sea);
+  --tab-curve: 0px;
+  --tab-text-color-focused-active: var(--is-accent);
+  --tab-text-color-focused-active-current: var(--is-accent);
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+  --divider-color: transparent;
+  --divider-color-hover: var(--is-accent);
+  --ribbon-background: var(--is-sea);
+  --ribbon-background-collapsed: var(--is-sea);
+  --ribbon-width: 54px;
+  --status-bar-background: var(--is-sea);
+  --status-bar-border-width: 0;
+  --status-bar-position: relative;
+  --status-bar-text-color: var(--text-muted);
+  --ribbon-padding: 0 4px;
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  background-color: transparent;
+}
+
+body:not(.is-mobile) :is(.app-container, .workspace, .workspace-split, .status-bar) {
+  background: var(--is-sea);
+}
+
+
+body.theme-dark.islands-mint { --is-button: #50d7aa; }
+body.theme-light.islands-mint { --is-button: #007354; }
+body.islands-mint { --is-accent: var(--is-mint); }
+body.islands-custom {
+  --is-accent: var(--islands-color, var(--is-blue));
+  --is-button: var(--is-accent);
+}
+/* Keep arbitrary custom colours legible on each surface. */
+@supports (color: oklch(from red l c h)) {
+  body.theme-light.islands-custom {
+    --is-accent: oklch(from var(--islands-color, #145a8c) min(l, .46) c h);
+  }
+  body.theme-dark.islands-custom {
+    --is-accent: oklch(from var(--islands-color, #79baff) max(l, .76) c h);
+  }
+}
+body.islands-compact { --is-row: 2px; --is-tool-gap: 2px; --nav-item-size: 12px; --line-height-normal: 1.55; }
+body.islands-comfortable { --is-row: 6px; --is-tool-gap: 8px; --nav-item-size: 14px; --line-height-normal: 1.9; }
+body:is(.islands-headings, :not(.css-settings-manager)) {
+  --h1-color: var(--is-gold);
+  --h2-color: var(--is-gold);
+  --h3-color: var(--is-gold);
+  --h4-color: var(--is-gold);
+  --h5-color: var(--is-gold);
+  --h6-color: var(--is-gold);
+}
+body:not(.is-mobile) .workspace-tabs > .workspace-tab-container {
+  margin: var(--is-gap);
+  border-radius: var(--is-radius);
+  background: var(--is-panel);
+  box-shadow: var(--is-shadow);
+  position: relative;
+  isolation: isolate;
+}
+
+/* A non-interactive rim stays visible over opaque plugin views. */
+body:not(.is-mobile) .workspace-tabs > .workspace-tab-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: var(--is-edge);
+  z-index: 4;
+}
+
+body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-actions {
+  background: var(--is-dock);
+  border-radius: 24px;
+  box-shadow: var(--is-edge), var(--is-shadow);
+  margin: var(--is-gap) 0;
+  padding: 8px 3px;
+  gap: var(--is-tool-gap);
+  align-items: center;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+body:not(.is-mobile) .status-bar {
+  padding: 1px 10px 4px;
+  opacity: .8;
+}
+body:not(.is-mobile) .status-bar:is(:hover, :focus-within) {
+  opacity: 1;
+}
+
+/* Open-bottom tabs. Leave native traffic lights, drag regions and stacked tabs alone. */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) {
+  --tab-radius: 9px;
+  --tab-radius-active: 9px;
+  --tab-background-active: var(--is-panel);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+}
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+  margin-top: 0;
+  border-start-start-radius: min(10px, var(--is-radius));
+  border-start-end-radius: min(10px, var(--is-radius));
+}
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  border: 0;
+  padding-inline-start: max(var(--tab-container-padding-start), calc(10px + var(--is-gap)));
+}
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header {
+  padding: 1px 5px 0;
+  border-radius: 9px 9px 0 0;
+}
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+  background: var(--is-panel);
+  box-shadow: var(--is-edge);
+}
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header-inner {
+  border: none;
+  background: transparent;
+  padding-inline: 8px;
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 600; }
+.mod-root .workspace-tab-header:hover .workspace-tab-header-inner-title {
+  text-shadow: 0 0 6px color-mix(in srgb, currentColor 18%, transparent);
+}
+@media (hover: hover) {
+  body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button {
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+  }
+  body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header:not(.is-active):is(:hover, :focus-within) .workspace-tab-header-inner-close-button {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  body:not(.is-mobile):is(.islands-hover, :not(.css-settings-manager))
+  .view-header:not(:hover, :focus-within, :has(.has-active-menu)) .view-header-title-parent {
+    opacity: 0;
+    max-width: 0;
+    pointer-events: none;
+  }
+}
+body.islands-hidden .view-header-title-parent { display: none; }
+.view-header-title-parent .view-header-breadcrumb:hover { color: var(--is-accent); }
+.workspace :is(.clickable-icon, .nav-file-title, .nav-folder-title, .workspace-tab-header):focus-visible {
+  outline: 2px solid var(--is-accent);
+  outline-offset: -2px;
+}
+.workspace .workspace-leaf.mod-active .view-header-title { font-weight: 500; }
+
+/* Tools and file navigation */
+.workspace-ribbon .side-dock-actions .clickable-icon {
+  border-radius: 50%;
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.workspace-ribbon .side-dock-actions .clickable-icon:is(:hover, :focus-visible, .is-active, [aria-pressed=true]),
+.workspace-split:not(.mod-root) > .workspace-tabs > .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background: linear-gradient(175deg, var(--is-wash), var(--background-modifier-hover));
+  box-shadow: var(--is-edge), 0 1px 3px #0002;
+  color: var(--is-accent);
+  border-radius: 999px;
+}
+.nav-folder-title .collapse-icon svg { color: var(--text-muted); }
+.workspace-leaf-content[data-type="outline"] {
+  --nav-item-children-margin-start: 6px;
+  --nav-item-children-padding-start: 2px;
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-inner {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-self.is-active,
+.nav-file-title.is-active, .tree-item-self.has-focus, .suggestion-item.is-selected,
+.vertical-tab-nav-item.is-active, .menu-item.selected:not(.is-warning) {
+  background: linear-gradient(135deg, var(--is-wash), var(--background-modifier-hover));
+  box-shadow: var(--is-edge), inset 0 0 0 1px color-mix(in srgb, var(--is-accent) 15%, transparent);
+  color: var(--is-accent);
+}
+.nav-file-title.is-active.has-focus, .tree-item-self:focus-visible, .suggestion-item.is-selected:focus-visible {
+  outline: 2px solid var(--is-accent);
+  outline-offset: -2px;
+}
+body {
+  --is-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round' d='M3 1.5h6l4 4v9H3zM9 2v4h4M5 9h6M5 12h4'/%3E%3C/svg%3E");
+  --is-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3q0-1 1-1h4l2 2h6q1 0 1 1v8q0 1-1 1H2q-1 0-1-1z'/%3E%3C/svg%3E");
+  --is-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z'/%3E%3C/svg%3E");
+  --is-picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' d='M1 2h14v12H1zM1 12l4-4 3 3 3-4 4 5'/%3E%3Ccircle cx='5' cy='5' r='1.4'/%3E%3C/svg%3E");
+}
+.nav-folder-title { --is-symbol: var(--is-folder); --is-tint: var(--is-gold); }
+.is-collapsed > .nav-folder-title { --is-tint: var(--text-faint); }
+.nav-file-title:is([data-path$=".canvas"],[data-path$=".base"]) { --is-symbol: var(--is-grid); --is-tint: var(--is-glint); }
+.nav-file-title:is([data-path$=".png" i],[data-path$=".jpg" i],[data-path$=".jpeg" i],[data-path$=".webp" i],[data-path$=".svg" i]) { --is-symbol: var(--is-picture); --is-tint: var(--is-mint); }
+.nav-file-title[data-path$=".pdf" i] { --is-tint: var(--text-error); }
+body:is(.islands-files, :not(.css-settings-manager)) .nav-files-container :is(.nav-file-title, .nav-folder-title)::before {
+  content: "";
+  flex: 0 0 14px;
+  height: 14px;
+  align-self: center;
+  margin-inline-end: 6px;
+  background-color: var(--is-tint, var(--is-blue));
+  mask: var(--is-symbol, var(--is-file)) center / contain no-repeat;
+  pointer-events: none;
+}
+body:is(.islands-glow, :not(.css-settings-manager)) .workspace-ribbon .clickable-icon:hover svg,
+body:is(.islands-glow, :not(.css-settings-manager)) .workspace-tab-header.is-active svg {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--is-accent) 50%, transparent));
+}
+body:is(.islands-glow, :not(.css-settings-manager)):is(.islands-files, :not(.css-settings-manager))
+.nav-files-container :is(.nav-file-title,.nav-folder-title)::after {
+  /* Share the glyph's flex position, including nested folder indentation. */
+  content: "";
+  order: -1;
+  flex: 0 0 14px;
+  height: 14px;
+  align-self: center;
+  margin-inline-end: -14px;
+  border-radius: 50%;
+  background: var(--is-tint, var(--is-blue));
+  filter: blur(4px);
+  opacity: .25;
+  pointer-events: none;
+}
+body:not(.is-mobile) ::-webkit-scrollbar-thumb { border-radius: 999px; }
+.tree-item-flair, .search-result-count, .workspace-tab-header-status-icon .badge {
+  border-radius: 99px;
+  background: var(--is-wash);
+  color: var(--is-accent);
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+/* Floating surfaces and input controls */
+.prompt, .modal, .menu, .notice, .suggestion-container, .popover.hover-popover, .tooltip {
+  box-shadow: var(--is-edge), 0 10px 28px #0003, 0 2px 6px #0001;
+}
+.notice, .suggestion-container, .popover.hover-popover { border-radius: 14px; }
+.tooltip { border-radius: 10px; }
+/* Allow Obsidian to measure the final text width before positioning the arrow. */
+.tooltip:not(.mod-wide,.mod-error) {
+  width: max-content;
+  max-width: min(var(--tooltip-max-width), 90vw);
+  height: auto;
+}
+.suggestion-item, .menu-item { border-radius: 6px; }
+.prompt .suggestion-item { padding-block: calc(3px + var(--is-row)); }
+.prompt .prompt-input { caret-color: var(--is-accent); }
+body .setting-item .checkbox-container.is-enabled { background-color: var(--is-button); }
+.setting-item[data-id="islands-color"] .theme-light { --pcr-color: #145a8c; }
+.setting-item[data-id="islands-color"] .theme-dark { --pcr-color: #79baff; }
+.setting-item input[type=range] { accent-color: var(--is-accent); }
+.setting-item-heading .setting-item-name, .vertical-tab-header-group-title {
+  font-family: var(--is-heading);
+  font-weight: 650;
+}
+.empty-state-title::before {
+  display: block;
+  content: "";
+  width: 60px;
+  height: 52px;
+  margin: 0 auto 16px;
+  background: var(--text-faint);
+  opacity: .35;
+  clip-path: polygon(0 64%, 25% 19%, 38% 41%, 62% 0, 100% 64%, 50% 100%);
+}
+.empty-state-title { text-shadow: 0 1px 0 rgb(var(--is-rim) / .16); }
+
+/* Note content */
+/* Account for the editor's top padding when rounding the content box.
+   Obsidian drops that padding between headings separated by a blank line. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header.cm-active {
+  --is-line: var(--is-wash);
+  --is-line-top: calc(5px + var(--p-spacing));
+}
+.cm-s-obsidian .HyperMD-header + .cm-line:not(.HyperMD-header):has(> br:only-child) + .HyperMD-header.cm-active {
+  --is-line-top: 5px;
+}
+body:is(.islands-line, :not(.css-settings-manager)) .markdown-source-view.mod-cm6 .cm-focused
+.cm-line.cm-active:not(.HyperMD-codeblock, .HyperMD-table-row) {
+  background-color: var(--is-line);
+  background-clip: content-box;
+  border-radius: 5px / var(--is-line-top, 5px) var(--is-line-top, 5px) 5px 5px;
+}
+.markdown-source-view .cm-searching, .search-result-file-matched-text,
+.cm-s-obsidian span.cm-highlight.obsidian-search-match-highlight {
+  background: color-mix(in srgb, var(--is-hit) 18%, transparent);
+  border-radius: 3px;
+}
+.cm-s-obsidian .cm-searching.cm-searching-selected,
+.cm-s-obsidian .cm-active .obsidian-search-match-highlight, .search-result-file-match.is-selected .search-result-file-matched-text,
+.markdown-rendered .search-highlight > div.is-active {
+  background: var(--is-match);
+  box-shadow: 0 0 0 1px var(--is-hit);
+}
+.markdown-rendered .search-highlight > div.is-active { background: transparent; }
+body {
+  --metadata-background: var(--background-primary-alt);
+  --metadata-border-radius: 14px;
+  --metadata-padding: 10px 12px;
+  --metadata-property-radius: 7px;
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-property-background-hover: var(--background-modifier-hover);
+  --metadata-property-background-active: var(--is-panel);
+  --metadata-property-box-shadow-focus: 0 0 0 1px var(--is-accent);
+  --callout-radius: 14px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: .3;
+  --graph-node: var(--text-muted);
+  --graph-text: var(--text-normal);
+  --graph-line: color-mix(in srgb, var(--text-muted) 57%, var(--is-panel));
+  --graph-node-focused: var(--is-accent);
+  --graph-node-tag: var(--is-gold);
+  --graph-node-attachment: var(--is-mint);
+  --graph-node-unresolved: var(--text-faint);
+  --canvas-background: var(--is-sea);
+  --canvas-dot-pattern: var(--background-modifier-border);
+  --canvas-controls-radius: 12px;
+  --bases-cards-background: var(--is-panel);
+  --bases-cards-container-background: var(--background-primary-alt);
+  --bases-cards-radius: 14px;
+  --bases-cards-shadow: var(--is-edge), var(--is-shadow);
+  --bases-cards-shadow-hover: var(--is-edge), 0 0 0 1px var(--is-accent);
+  --bases-kanban-card-radius: 12px;
+  --bases-kanban-card-shadow: var(--is-edge), var(--is-shadow);
+  --bases-kanban-column-radius: 16px;
+  --bases-kanban-column-background: var(--background-primary-alt);
+  --bases-table-header-background: var(--table-header-background);
+  --bases-table-border-color: var(--table-border-color);
+  --bases-table-cell-background-selected: var(--is-wash);
+}
+.theme-dark .mod-root .metadata-container {
+  --metadata-background: color-mix(in srgb, var(--is-panel) 95%, var(--text-normal));
+}
+body:not(.is-mobile) .mod-root :is(.markdown-source-view,.markdown-preview-view) .metadata-container:not(.mod-error) {
+  transform: none;
+  box-shadow: var(--is-edge), inset 0 0 0 1px color-mix(in srgb, var(--text-muted) 13%, transparent);
+}
+.callout {
+  background-image: linear-gradient(115deg, rgba(var(--callout-color), .055), transparent);
+  box-shadow: var(--is-edge);
+}
+.canvas-node-container, .canvas-control-group, .graph-controls {
+  border-radius: 12px;
+  box-shadow: var(--is-edge), var(--is-shadow);
+}
+.canvas-node.is-focused .canvas-node-container { outline: 2px solid var(--is-accent); }
+.theme-light .canvas-wrapper { --canvas-color: #768292; }
+/* Keep the tools clear of Claudian's floating prompt at the bottom. */
+.claudian-zen-host:has(.claudian-zen:not(.claudian-hidden)) .canvas-card-menu {
+  top: var(--size-4-3);
+  bottom: auto;
+}
+/* Keep edge labels small enough to leave the arrowheads visible at fit zoom. */
+.canvas-wrapper .canvas-path-label {
+  font-size: calc(12px * var(--zoom-multiplier));
+  padding: calc(2px * var(--zoom-multiplier)) calc(4px * var(--zoom-multiplier));
+  border-radius: calc(5px * var(--zoom-multiplier));
+  font-weight: 500;
+}
+.canvas-node-group.is-themed .canvas-group-label.mod-foreground-light:not([contenteditable=true]) {
+  color: white;
+}
+.canvas-node-group.is-themed .canvas-group-label.mod-foreground-dark:not([contenteditable=true]) {
+  color: #141519;
+}
+.graph-view.color-fill-unresolved { opacity: .8; }
+.graph-controls { --graph-controls-width: min(240px, 85%); }
+.theme-dark .markdown-source-view, .theme-dark .markdown-rendered {
+  --code-background: #21252b;
+}
+.bases-cards-item .bases-cards-property.mod-title .bases-cards-line {
+  font-size: var(--font-ui-small);
+}
+.bases-cards-item:focus-visible { outline: 2px solid var(--is-accent); outline-offset: -2px; }
+@container bases-header (width < 790px) {
+  .bases-header .bases-toolbar-item:not(.bases-toolbar-result-count, .bases-toolbar-views-menu) {
+    --bases-toolbar-label-display: none;
+    --bases-toolbar-badge-display: none;
+  }
+}
+.theme-dark {
+  --bases-kanban-card-background: #24282f;
+}
+body .kanban-plugin__board { background: var(--is-sea); }
+body .kanban-plugin__lane, body .kanban-plugin__item, body .claudian-input-wrapper {
+  border-radius: 14px;
+  box-shadow: var(--is-edge), var(--is-shadow);
+}
+body .kanban-plugin__lane { background: var(--background-primary-alt); }
+body .kanban-plugin__item, body .claudian-input-wrapper { background: var(--is-panel); }
+body .kanban-plugin__item {
+  border-radius: 9px;
+  box-shadow: var(--is-shadow);
+}
+.theme-dark .kanban-plugin__item :is(.kanban-plugin__item-content-wrapper, .kanban-plugin__item-title-wrapper) {
+  background-color: #24282f;
+}
+.kanban-plugin__lane .kanban-plugin__lane-title-count:not(.wip-exceeded) {
+  background: var(--is-wash);
+  color: var(--is-accent);
+  border-radius: 99px;
+  min-width: 22px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.kanban-plugin__board .kanban-plugin__item:is(:hover, :focus-within) {
+  border-color: var(--is-accent);
+}
+body .claudian-input-wrapper:focus-within {
+  --claudian-input-wrapper-border-color: var(--is-accent);
+  box-shadow: var(--is-edge), 0 0 0 2px var(--is-wash);
+}
+body .claudian-message-user .claudian-message-content {
+  border-radius: 14px 14px 4px 14px;
+  background: var(--is-wash);
+}
+.claudian-container:not(.claudian-zen) { container: islands-chat / inline-size; }
+@container islands-chat (width < 315px) {
+  .claudian-container .claudian-welcome { padding-inline: 8px; }
+  .claudian-container .claudian-welcome-text { font-size: clamp(18px, 10cqi, 25px); }
+  .claudian-container .claudian-linked-content-selector-row {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+  .claudian-container .claudian-welcome .claudian-linked-content-selector {
+    flex-basis: 100%;
+    text-align: center;
+    color: var(--is-accent);
+  }
+  .claudian-container .claudian-input-toolbar:not(.claudian-inline-model-toolbar) {
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+}
+.workspace-leaf-content[data-type="calendar"] .container {
+  container: islands-calendar / inline-size;
+  padding-inline: 5px;
+  --color-dot: var(--is-accent);
+  --color-text-today: var(--is-gold);
+  --color-text-heading: var(--text-muted);
+  --color-background-weekend: var(--background-primary-alt);
+}
+.workspace-leaf-content[data-type="calendar"] .nav .year { color: var(--is-accent); }
+.workspace-leaf-content[data-type="calendar"] .day.adjacent-month {
+  color: var(--text-faint);
+  opacity: 1;
+}
+.workspace-leaf-content[data-type="calendar"] .day.today:not(.active) {
+  box-shadow: inset 0 0 0 1px var(--is-gold);
+  font-weight: 650;
+}
+@container islands-calendar (width < 255px) {
+  .workspace-leaf-content[data-type="calendar"] .container .nav {
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 6px;
+    padding: 0;
+  }
+  .workspace-leaf-content[data-type="calendar"] .nav .title { font-size: 1.12em; }
+  .workspace-leaf-content[data-type="calendar"] .nav .right-nav {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .workspace-leaf-content[data-type="calendar"] .calendar { table-layout: fixed; }
+  .workspace-leaf-content[data-type="calendar"] .calendar :is(.day, th) {
+    padding-inline: 0;
+    letter-spacing: 0;
+  }
+}
+.workspace-leaf-content[data-type="calendar"] .day { border-radius: 8px; }
+.workspace-leaf-content[data-type="calendar"] .day.active {
+  background: var(--is-button);
+  color: var(--is-ink);
+}
+
+/* Settings window and native groups */
+body:not(.is-mobile) .modal.mod-settings {
+  --settings-background: var(--is-sea);
+  --modal-sidebar-background: var(--is-panel);
+  --setting-items-background: color-mix(in srgb, var(--is-panel) 94%, var(--text-normal));
+  --setting-items-padding-y: 13px;
+  --setting-items-padding-x: 16px;
+  --setting-items-divider-color: color-mix(in srgb, var(--text-muted) 20%, transparent);
+  --setting-items-radius: 14px;
+  --setting-item-name-weight: 500;
+  --is-settings-line: color-mix(in srgb, var(--text-faint) 22%, transparent);
+  --is-settings-gap: clamp(4px, var(--is-gap), 8px);
+}
+body:not(.is-mobile) .mod-settings .vertical-tabs-container {
+  background: var(--is-sea);
+  padding: var(--is-settings-gap);
+  gap: calc(var(--is-settings-gap) * 2);
+}
+body:not(.is-mobile) .mod-settings :is(.vertical-tab-header, .vertical-tab-content-container) {
+  border-radius: min(18px, var(--is-radius));
+  background: var(--is-panel);
+  border: 0;
+  box-shadow: var(--is-shadow), 0 0 0 1px var(--is-settings-line);
+}
+body:not(.is-mobile) .mod-settings .vertical-tab-header .setting-search-container {
+  padding: 12px 10px 10px;
+  border-bottom: 1px solid var(--is-settings-line);
+}
+body:not(.is-mobile) .mod-settings .vertical-tab-header .vertical-tab-header-group-container {
+  padding-inline: 8px;
+  scrollbar-width: thin;
+}
+.mod-settings .vertical-tab-header-group-title {
+  color: var(--text-muted);
+  font: 600 var(--font-ui-smaller)/1.4 var(--font-interface);
+}
+.mod-settings .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+  color: var(--is-accent);
+}
+body:not(.is-mobile) .mod-settings .vertical-tab-content:not(.setting-page) {
+  padding-top: 24px;
+  padding-inline: max(20px, var(--setting-group-center-offset));
+  scrollbar-width: thin;
+}
+body:not(.is-mobile) .mod-settings .setting-group .setting-items {
+  box-shadow: var(--is-edge);
+}
+.mod-settings :is(.setting-item-control, .vertical-tab-header) :focus-visible {
+  outline: 2px solid var(--is-accent);
+  outline-offset: 2px;
+}
+.mod-settings .setting-item-description { line-height: 1.45; }
+.mod-settings .setting-item-description a { color: var(--is-accent); }
+
+/* Style Settings. Scope the layout to Islands; keep plugin filtering and reset actions intact. */
+.vertical-tab-content:has([data-id="islands-v2"]) .setting-item:has(.style-settings-import) {
+  background: transparent;
+  padding: 0;
+  margin: 0 0 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.setting-item:has(.style-settings-import) .setting-item-name { overflow: visible; }
+.setting-item:has(.style-settings-import) .setting-item-info { flex: 1 1 185px; }
+.setting-item:has(.style-settings-import) .setting-item-control { flex: 0 0 auto; }
+.setting-item:has(.style-settings-import) :is(.style-settings-import,.style-settings-export) {
+  margin: 0;
+  font-size: var(--font-ui-small);
+  border-radius: 9px;
+  padding: 6px 10px;
+  background: var(--is-wash);
+  text-decoration: none;
+}
+.setting-item:has(.style-settings-import) a:hover { background: var(--background-modifier-hover); }
+.style-settings-heading[data-id="islands-v2"] {
+  margin: 0 0 10px;
+  border: none;
+  padding: 0 4px;
+}
+.style-settings-heading[data-id="islands-v2"] .setting-item-name {
+  font: 650 19px/1.5 var(--is-heading);
+  letter-spacing: -.025em;
+}
+.style-settings-heading[data-id="islands-v2"] + .style-settings-container {
+  padding: 0;
+  container: islands-preferences / inline-size;
+}
+.style-settings-container .style-settings-heading[data-id^="islands-"] .style-settings-collapse-indicator,
+.style-settings-heading[data-id="islands-v2"] .style-settings-collapse-indicator {
+  margin: 0 9px 0 0;
+  color: var(--is-accent);
+}
+.style-settings-heading[data-id^="islands-"] .setting-item-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.style-settings-heading[data-id^="islands-"] .setting-item-control {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+.style-settings-container .style-settings-heading[data-id^="islands-"][data-level="1"] {
+  background: transparent;
+  border: 0;
+  margin: 12px 0 5px;
+  padding: 4px;
+  min-height: 30px;
+}
+.style-settings-heading[data-id^="islands-"][data-level="1"] .setting-item-name {
+  font: 600 var(--font-ui-small)/1.4 var(--font-interface);
+  color: var(--text-muted);
+}
+.style-settings-heading[data-id^="islands-"]:hover .setting-item-name { color: var(--is-accent); }
+.style-settings-heading[data-id^="islands-"][data-level="1"] + .style-settings-container {
+  background: var(--setting-items-background);
+  border-radius: 14px;
+  padding: 0 14px;
+  box-shadow: var(--is-edge);
+}
+.style-settings-container .setting-item[data-id^="islands-"]:not(.setting-item-heading) {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  margin: 0;
+  padding: 9px 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+}
+.style-settings-container .setting-item[data-id^="islands-"]:not(.setting-item-heading) ~ .setting-item[data-id^="islands-"] {
+  border-top: 1px solid var(--setting-items-divider-color);
+}
+.setting-item[data-id^="islands-"] .setting-item-control {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  gap: 10px;
+}
+.setting-item[data-id^="islands-"] .setting-item-name { font-weight: 500; }
+.setting-item[data-id^="islands-"] .setting-item-description {
+  font-size: 12px;
+  padding-top: 2px;
+  text-wrap: pretty;
+}
+.setting-item[data-id^="islands-"] .setting-item-description > div:has(small),
+.setting-item[data-id^="islands-"]:has(.dropdown, .slider) .setting-item-description {
+  display: none;
+}
+.setting-item[data-id^="islands-"] .extra-setting-button {
+  color: var(--text-faint);
+  border-radius: 7px;
+  width: 24px;
+  height: 24px;
+  --icon-size: 15px;
+}
+.setting-item[data-id^="islands-"] .extra-setting-button:hover { color: var(--is-accent); }
+.setting-item[data-id^="islands-"] .dropdown { min-width: 150px; }
+.setting-item[data-id^="islands-"] input[type=range] { width: 124px; }
+body:not(.islands-custom) .style-settings-container .setting-item[data-id="islands-color"] { display: none; }
+.setting-item[data-id="islands-color"] .themed-color-wrapper {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.setting-item[data-id="islands-color"] .themed-color-wrapper > div {
+  padding: 6px 8px;
+  margin: 0;
+  border-radius: 10px;
+  font-size: 12px;
+  gap: 7px;
+  color: var(--text-normal);
+  background: var(--is-panel);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+}
+.setting-item[data-id="islands-color"] .themed-color-wrapper > .theme-light::before { content: "Светлая"; }
+.setting-item[data-id="islands-color"] .themed-color-wrapper > .theme-dark::before { content: "Тёмная"; }
+.setting-item[data-id="islands-color"] .pickr-reset > button {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  padding: 3px;
+  margin: 0;
+  height: auto;
+}
+.setting-item[data-id="islands-color"] .pickr-reset > button:hover { color: var(--text-normal); }
+@container islands-preferences (width < 420px) {
+  .style-settings-container .setting-item[data-id^="islands-"]:not(.setting-item-heading) {
+    flex-wrap: wrap;
+  }
+  .setting-item[data-id^="islands-"] .setting-item-control:has(:is(.dropdown, input[type=range], .themed-color-wrapper)) {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+  .setting-item[data-id^="islands-"] :is(.dropdown, input[type=range]) { flex: 1; min-width: 0; }
+}
+
+/* Motion is scoped to this theme. Don't override plugin or native animations. */
+@property --islands-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 25deg;
+}
+body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
+.workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 5;
+  background: conic-gradient(from var(--islands-angle), transparent 3%, var(--is-accent) 15%,
+    transparent 27% 53%, var(--is-glint) 65%, transparent 77%);
+  opacity: calc(.55 * var(--is-strength));
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask-composite: exclude;
+}
+.mod-primary-split { --is-phase: -6s; }
+.mod-secondary-split { --is-phase: -12s; }
+@keyframes islands-turn { to { --islands-angle: 385deg; } }
+@keyframes islands-drop {
+  0% { transform: scale(.8, 1.05); border-radius: 40% 60% 50% 50%; }
+  60% { transform: scale(1.09, .94); }
+  100% { transform: scale(1); }
+}
+@keyframes islands-breathe {
+  50% { box-shadow: var(--is-edge), 0 0 8px color-mix(in srgb, var(--is-accent) 28%, transparent); }
+}
+@keyframes islands-emerge {
+  from { opacity: .25; translate: 0 5px; scale: .987; }
+}
+@keyframes islands-notify {
+  from { opacity: .2; translate: 14px 0; scale: .97; }
+}
+@keyframes islands-tick {
+  40% { scale: 1.16; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.islands-off) :is(.nav-file-title, .nav-folder-title, .workspace-ribbon .clickable-icon,
+      .suggestion-item, .status-bar, .workspace-tab-header-inner-close-button, .view-header-title-parent) {
+    transition: background-color .18s ease, box-shadow .18s ease, color .2s ease, opacity .28s ease;
+  }
+  body:not(.islands-off) ::-webkit-scrollbar-thumb { transition: background-color .3s ease; }
+  body:not(.islands-off) :is(.prompt, .modal, .suggestion-container, .popover.hover-popover) {
+    animation: islands-emerge .16s ease-out;
+  }
+  body:not(.islands-off) .notice { animation: islands-notify .2s ease-out; }
+  body:not(.islands-off) .task-list-item-checkbox:checked { animation: islands-tick .21s ease-out; }
+  body:not(.islands-off,.islands-subtle):is(.islands-aurora, :not(.css-settings-manager))
+  .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
+    animation: islands-turn 20s linear var(--is-phase, 0s) infinite;
+  }
+  body:not(.islands-off,.islands-subtle) .workspace-ribbon .side-dock-actions
+  .clickable-icon:is(:hover, :focus-visible, .is-active, [aria-pressed=true]),
+  body:not(.islands-off,.islands-subtle) :is(.mod-primary-split,.mod-secondary-split)
+  .workspace-tab-header.is-active .workspace-tab-header-inner {
+    animation: islands-drop .32s ease-out, islands-breathe 3.8s .32s ease-in-out infinite;
+  }
+  body:not(.is-focused):not(.is-mobile) .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before { animation-play-state: paused; }
+}
