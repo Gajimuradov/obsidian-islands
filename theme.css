@@ -1246,7 +1246,7 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
   100% { transform: scale(1); }
 }
 @keyframes islands-breathe {
-  50% { box-shadow: var(--is-edge), 0 0 8px color-mix(in srgb, var(--is-accent) 28%, transparent); }
+  50% { opacity: 1; }
 }
 @keyframes islands-emerge {
   from { opacity: .25; translate: 0 5px; scale: .987; }
@@ -1279,6 +1279,8 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
   100% { --islands-heading-tint: 0%; }
 }
 @keyframes islands-orbit {
+  /* Use the moving gradient only for the lifetime of the focus sweep. */
+  from, to { --is-orbit-rest: initial; }
   from { --islands-orbit: 0deg; --islands-flare: 0%; }
   16% { --islands-flare: 92%; }
   72% { --islands-flare: 66%; }
@@ -1501,8 +1503,9 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
       transition: opacity calc(.1s * var(--is-time)) ease-out;
       @starting-style { opacity: .65; }
     }
-    /* Start the fade on release so it also works after a long drag. */
-    & .markdown-preview-view {
+    /* Only the pressed block needs to propagate the fade to its inline text.
+       Animating an inherited value on the view restyles the entire note. */
+    & .markdown-preview-view .markdown-preview-sizer > * {
       transition: --islands-selection calc(.12s * var(--is-time)) ease-out;
       &:active {
         --islands-selection: 72%;
@@ -1547,8 +1550,9 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
   /* The focus sweep is independent of the continuous Aurora rotation. */
   body:not(.is-mobile, .islands-off, .islands-subtle):is(.islands-orbit-motion, :not(.css-settings-manager))
   .workspace-tabs.mod-active:not(.mod-stacked) > .workspace-tab-container::before {
-    --is-orbit-image: conic-gradient(from var(--islands-orbit),
-      transparent 72%, color-mix(in srgb, var(--is-accent) var(--islands-flare), transparent) 92%, transparent);
+    --is-orbit-rest: none;
+    --is-orbit-image: var(--is-orbit-rest, conic-gradient(from var(--islands-orbit),
+      transparent 72%, color-mix(in srgb, var(--is-accent) var(--islands-flare), transparent) 92%, transparent));
     --is-orbit-run: islands-orbit calc(.78s * var(--is-time)) ease-in-out;
   }
   body:not(.islands-off):is(.islands-liquid-motion, :not(.css-settings-manager))
@@ -1629,20 +1633,36 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
 
   body:not(.is-mobile,.islands-off,.islands-subtle):is(.islands-aurora, :not(.css-settings-manager))
   .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
-    --is-ambient-run: islands-turn calc(20s * var(--is-time)) linear calc(var(--is-phase, 0s) * var(--is-time)) infinite;
+    /* Sample the slow glint at 20 Hz without changing its speed or phase. */
+    --is-ambient-run: islands-turn calc(20s * var(--is-time)) steps(calc(400 * var(--is-time)))
+      calc(var(--is-phase, 0s) * var(--is-time)) infinite;
   }
   body:not(.is-mobile, .islands-off, .islands-subtle):is(.islands-aurora, .islands-orbit-motion, :not(.css-settings-manager))
-  .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
-    animation: var(--is-ambient-run, none), var(--is-orbit-run, none);
+  .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+    &::before { animation: var(--is-ambient-run, none), var(--is-orbit-run, none); }
+    &:is(body:not(.is-focused) *)::before { animation-play-state: paused; }
   }
   body:not(.is-mobile,.islands-off,.islands-subtle) .workspace-ribbon .side-dock-actions
   .clickable-icon:is(:hover, :focus-visible, .is-active, [aria-pressed=true]),
   body:not(.is-mobile,.islands-off,.islands-subtle) :is(.mod-primary-split,.mod-secondary-split)
   .workspace-tab-header.is-active .workspace-tab-header-inner {
-    animation: islands-drop calc(.32s * var(--is-time)) ease-out,
-      islands-breathe calc(3.8s * var(--is-time)) calc(.32s * var(--is-time)) ease-in-out infinite;
+    position: relative;
+    animation: islands-drop calc(.32s * var(--is-time)) ease-out;
+
+    /* Fade a fixed halo instead of rasterizing a different shadow each frame. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      box-shadow: 0 0 8px color-mix(in srgb, var(--is-accent) 28%, transparent);
+      opacity: 0;
+      animation: islands-breathe calc(3.8s * var(--is-time)) calc(.32s * var(--is-time)) ease-in-out infinite;
+    }
+    &:where(.workspace-tab-header-inner) { overflow: visible; }
+    &:is(body:not(.is-focused) *)::before { animation-play-state: paused; }
   }
-  body:not(.is-focused):not(.is-mobile) .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before { animation-play-state: paused; }
 }
 
 /*
