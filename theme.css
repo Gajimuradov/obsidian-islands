@@ -505,7 +505,7 @@ body:not(.is-mobile) .workspace-tabs > .workspace-tab-container {
   isolation: isolate;
 }
 
-/* A non-interactive rim stays visible over opaque plugin views. */
+/* The stationary rim never intercepts input. */
 body:not(.is-mobile) .workspace-tabs > .workspace-tab-container::after {
   content: "";
   position: absolute;
@@ -1198,11 +1198,6 @@ body.is-mobile .setting-item[data-id^="islands-"] .extra-setting-button {
   inherits: true;
   initial-value: 100%;
 }
-@property --islands-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 25deg;
-}
 @property --islands-link-progress {
   syntax: "<percentage>";
   inherits: false;
@@ -1220,11 +1215,6 @@ body.is-mobile .setting-item[data-id^="islands-"] .extra-setting-button {
 }
 body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
 .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
-  --is-ambient-image: conic-gradient(from var(--islands-angle), transparent 3%, var(--is-accent) 15%,
-    transparent 27% 53%, var(--is-glint) 65%, transparent 77%);
-}
-body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settings-manager))
-.workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1232,14 +1222,15 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
   pointer-events: none;
   border-radius: inherit;
   z-index: 5;
-  background-image: var(--is-orbit-image, none), var(--is-ambient-image, none);
+  background: conic-gradient(from 25deg, transparent 3%, var(--is-accent) 15%,
+    transparent 27% 53%, var(--is-glint) 65%, transparent 77%);
   opacity: calc(.55 * var(--is-strength));
   mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
   mask-composite: exclude;
 }
 .mod-primary-split { --is-phase: -6s; }
 .mod-secondary-split { --is-phase: -12s; }
-@keyframes islands-turn { to { --islands-angle: 385deg; } }
+@keyframes islands-turn { to { rotate: 1turn; } }
 @keyframes islands-drop {
   0% { transform: scale(.8, 1.05); border-radius: 40% 60% 50% 50%; }
   60% { transform: scale(1.09, .94); }
@@ -1341,7 +1332,7 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
   .workspace-tabs.mod-active:not(.mod-stacked) > .workspace-tab-container::after {
     outline: 1px solid transparent;
     outline-offset: -1px;
-    animation: islands-panel-focus calc(.55s * var(--is-time)) ease-out;
+    --is-panel-run: islands-panel-focus calc(.55s * var(--is-time)) ease-out;
   }
 
   body:not(.islands-off):is(.islands-file-motion, :not(.css-settings-manager))
@@ -1547,13 +1538,20 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
     opacity: calc(.26 * (1 - var(--islands-daylight)) * var(--is-veil-strength, 1));
   }
 
-  /* The focus sweep is independent of the continuous Aurora rotation. */
+  /* Keep the focus sweep on the stationary rim. */
   body:not(.is-mobile, .islands-off, .islands-subtle):is(.islands-orbit-motion, :not(.css-settings-manager))
-  .workspace-tabs.mod-active:not(.mod-stacked) > .workspace-tab-container::before {
+  .workspace-tabs:where(.mod-active):not(.mod-stacked) > .workspace-tab-container::after {
     --is-orbit-rest: none;
     --is-orbit-image: var(--is-orbit-rest, conic-gradient(from var(--islands-orbit),
-      transparent 72%, color-mix(in srgb, var(--is-accent) var(--islands-flare), transparent) 92%, transparent));
+      transparent 72%, color-mix(in srgb, var(--is-accent) calc(var(--islands-flare) * .55 * var(--is-strength)), transparent) 92%, transparent));
+    background-image: var(--is-orbit-image);
+    padding: 1px;
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
     --is-orbit-run: islands-orbit calc(.78s * var(--is-time)) ease-in-out;
+  }
+  body:not(.is-mobile, .islands-off) .workspace-tabs.mod-active:not(.mod-stacked) > .workspace-tab-container::after {
+    animation: var(--is-panel-run, none), var(--is-orbit-run, none);
   }
   body:not(.islands-off):is(.islands-liquid-motion, :not(.css-settings-manager))
   :is(.suggestion-item, .vertical-tab-nav-item, .menu-item:not(.is-warning),
@@ -1631,16 +1629,38 @@ body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settin
     box-shadow: var(--is-shadow), 0 4px 12px color-mix(in srgb, var(--is-accent) var(--is-lift, 10%), transparent);
   }
 
+  /* Spin a small texture behind the pane. Its scaled side (144vmax) covers
+     the window diagonal at every angle. Clip overflow outside the pane only. */
   body:not(.is-mobile,.islands-off,.islands-subtle):is(.islands-aurora, :not(.css-settings-manager))
-  .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
-    /* Sample the slow glint at 20 Hz without changing its speed or phase. */
-    --is-ambient-run: islands-turn calc(20s * var(--is-time)) steps(calc(400 * var(--is-time)))
-      calc(var(--is-phase, 0s) * var(--is-time)) infinite;
-  }
-  body:not(.is-mobile, .islands-off, .islands-subtle):is(.islands-aurora, .islands-orbit-motion, :not(.css-settings-manager))
   .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
-    &::before { animation: var(--is-ambient-run, none), var(--is-orbit-run, none); }
+    overflow: clip;
+    min-height: 0;
+    min-width: 0;
+    & > .workspace-leaf {
+      clip-path: inset(1px round calc(var(--is-radius) - 1px));
+    }
+    &::before {
+      inset: 50% auto auto 50%;
+      width: 12vmax;
+      height: 12vmax;
+      translate: -50% -50%;
+      scale: 12;
+      z-index: -2;
+      padding: 0;
+      mask: none;
+      border-radius: 0;
+      animation: islands-turn calc(20s * var(--is-time)) linear calc(var(--is-phase, 0s) * var(--is-time)) infinite;
+    }
     &:is(body:not(.is-focused) *)::before { animation-play-state: paused; }
+
+    /* Keep the middle opaque even with transparent plugin views or no leaf.
+       The focus sweep and inset shadows remain on the stationary 1px rim. */
+    &::after {
+      z-index: -1;
+      padding: 1px;
+      mask: none;
+      background: linear-gradient(var(--is-panel) 0 0) content-box, var(--is-orbit-image, none);
+    }
   }
   body:not(.is-mobile,.islands-off,.islands-subtle) .workspace-ribbon .side-dock-actions
   .clickable-icon:is(:hover, :focus-visible, .is-active, [aria-pressed=true]),
