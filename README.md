@@ -1,66 +1,66 @@
-# Islands для Obsidian
+# Marat Gad Islands
 
-Редактор, дерево файлов и боковые панели выглядят как отдельные острова. Активная вкладка плавно переходит в редактор, а радиус углов у всех панелей одинаковый. Тёплые заголовки отделяют разделы заметки, а цвет ссылки совпадает с акцентом в навигации. В основе оформления — идея [VS Code Islands](https://github.com/jotmaster/vscode-islands).
+A light and dark theme for Obsidian. The active tab joins the editor, while the file explorer, graph and outline sit in separate rounded panels. Warm headings and a brief highlight help you find your place after jumping to a section.
 
-**[Скачать Islands 2.1.0 (ZIP)](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.1.0/Islands-2.1.0.zip)** · [Установка](#установка) · [Настройки](#настройки) · [Анимации](#анимации)
+**[Download 2.1.1 (ZIP)](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.1.1/Marat-Gad-Islands-2.1.1.zip)** · [Русская версия](README.ru.md) · [Settings](#settings) · [Release notes](https://github.com/Gajimuradov/obsidian-islands/releases/tag/2.1.1)
 
-| Тёмная схема | Светлая схема |
+| Dark | Light |
 | :---: | :---: |
-| [![Тёмная схема Islands с таблицей маршрута и локальным графом](screenshots/dark.jpg)](screenshots/dark.jpg) | [![Светлая схема Islands с той же заметкой и графом](screenshots/light.jpg)](screenshots/light.jpg) |
+| [![Dark mode with a route table, local graph and outline](screenshots/dark.jpg)](screenshots/dark.jpg) | [![Light mode with the same note and navigation panels](screenshots/light.jpg)](screenshots/light.jpg) |
 
-Нажмите на снимок, чтобы рассмотреть детали. Обе схемы показаны в Obsidian 1.15.1 на macOS. В версии 2.1.0 иконки файлов и папок в светлой схеме обновлены.
+Open either screenshot for a closer look. Both show the desktop layout in Obsidian 1.15.1 on macOS. On mobile, the theme keeps the native pane layout and skips desktop edge lighting.
 
-## Установка
+## Install from GitHub
 
-1. Скачайте [`Islands-2.1.0.zip`](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.1.0/Islands-2.1.0.zip) и распакуйте архив. Внутри находится готовая папка `Islands`.
-2. В нужном хранилище Obsidian откройте **Настройки → Оформление**. Нажмите значок папки рядом с выбором темы.
-3. Скопируйте папку `Islands` целиком в открывшуюся папку тем.
-4. Вернитесь в **Оформление** и выберите **Islands**. В поле **Основная тема** выберите **Тёмная**, **Светлая** или **Системная**.
+1. Download [Marat-Gad-Islands-2.1.1.zip](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.1.1/Marat-Gad-Islands-2.1.1.zip) and extract it.
+2. In your vault, open **Settings → Appearance** and click the folder icon next to **Themes**.
+3. Copy the extracted **Marat Gad Islands** folder into the themes folder.
+4. Select **Marat Gad Islands** in **Appearance**. Choose **Light**, **Dark** or **Adapt to system** as the base color scheme.
 
-Если тема не появилась, проверьте структуру папок и заново откройте хранилище. Оба файла должны лежать прямо в папке `Islands`.
+If you prefer the two standalone release files, place them directly in this folder.
 
 ```text
-.obsidian/themes/Islands/
+.obsidian/themes/Marat Gad Islands/
 ├── manifest.json
 └── theme.css
 ```
 
-## Настройки
+### Updating from Islands 2.1.0 or earlier
 
-Islands работает без дополнительных плагинов. Чтобы настроить тему, откройте **Настройки → Сторонние плагины**, найдите и включите **Style Settings**. В настройках плагина откройте **Islands 2.1**.
+This project was previously distributed as **Islands**. Install it under the new name and select **Marat Gad Islands**. The Style Settings identifiers are unchanged. Keep your old folder until you have checked your settings and saved any CSS edits. A separate theme named Islands exists in the community directory.
 
-| Раздел | Что можно изменить |
+For subsequent manual updates, replace both files in the **Marat Gad Islands** folder.
+
+## Settings
+
+No plugins are required. For more control, install and enable [Style Settings](https://github.com/mgmeyers/obsidian-style-settings), then open **Style Settings → Marat Gad Islands**.
+
+| Section | Controls |
 | --- | --- |
-| Цвет и панели | Акцент, свой цвет для каждой схемы, плотность интерфейса, радиус углов, расстояние между панелями и яркость бликов |
-| Заметки и навигация | Видимость пути к заметке, иконки файлов и папок, цветные заголовки и подсветку текущей строки |
-| Свет и движение | Режим и скорость анимаций, семь отдельных эффектов, подсветку краёв панелей Aurora и свечение иконок |
+| Color and layout | Blue, mint or custom accents for each mode, density, corner radius, gaps and glow intensity |
+| Notes and navigation | Note path, file and folder icons, colored headings and current line highlight |
+| Light and motion | Motion mode, speed, seven individual effects, Aurora and icon glow |
 
-Для своего оттенка выберите **Акцент → Свой цвет**, затем задайте цвета для светлой и тёмной схем.
+For custom colors, set **Accent** to **Custom**. The theme adjusts the brightness of custom accents for contrast against each background.
 
-Тема также оформляет граф, Canvas, представления Bases и панели плагинов Calendar, Kanban и Claudian.
+### Motion
 
-## Анимации
+Each of the seven effects has its own switch.
 
-Откройте **Style Settings → Islands 2.1 → Свет и движение**. По умолчанию включены все семь эффектов. У каждого есть отдельный переключатель.
-
-| Действие | Что происходит |
+| Action | Feedback |
 | --- | --- |
-| Сменить вкладку | По верхнему краю активной вкладки проходит короткий блик. |
-| Раскрыть папку | Стрелка поворачивается, содержимое плавно появляется. |
-| Перейти в другую панель | Контур активной панели ненадолго становится ярче. |
-| Выбрать файл | Подсветка строки в проводнике набирает цвет. |
-| Нажать кнопку или переключатель | Кнопка слегка сжимается, бегунок плавно меняет положение. |
-| Навести курсор на ссылку или перейти к ней клавишей Tab | Подчёркивание появляется слева направо. |
-| Перейти к заголовку из «Структуры» или по ссылке на раздел | Фон заголовка ненадолго подсвечивается в редакторе и в режиме чтения. |
+| Switch tabs | A short glint across the top of the selected tab |
+| Expand a folder | The arrow turns and files fade in |
+| Focus a pane | The edge of the active pane lights up briefly |
+| Select a file | The row fills with the accent color |
+| Press a button or flip a switch | The button compresses slightly or the switch slides |
+| Hover over a link or focus it with Tab | An underline grows from left to right |
+| Jump from the Outline or follow a heading link | The target heading lights up in reading view and in the editor |
 
-В поле **Анимации** выберите один из трёх режимов.
+**Full** enables spring effects and moving Aurora highlights. **Subtle** softens transitions and keeps Aurora still. **Off** disables theme animations. Obsidian may still animate native controls.
 
-- **Полные** — режим по умолчанию. В нём доступны пружинящие переходы и движение света по краям панелей Aurora.
-- **Сдержанные** — эффекты мягче, без пружинящих движений и вращения Aurora.
-- **Выключены** — анимации Islands отключены. Встроенные переходы Obsidian, например изменение высоты папки, могут сохраниться.
+Speed ranges from 50% to 175% in 5% steps. At 50%, transitions take twice as long as at the default 100%. The system preference for reduced motion takes precedence.
 
-**Скорость анимаций** регулируется от 50 до 175 % с шагом 5 %. При 100 % используется обычная скорость, при 50 % переходы длятся вдвое дольше. Если в системе включено уменьшение движения, тема отключает свои анимации независимо от выбранного режима.
+## Credits and license
 
-## Обновление
-
-Скачайте [архив Islands 2.1.0](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.1.0/Islands-2.1.0.zip), распакуйте его и замените `theme.css` и `manifest.json` в папке темы. Настройки Style Settings сохранятся. Если вы вручную меняли CSS, предварительно сохраните копию своих правок.
+The panel layout was inspired by [VS Code Islands](https://github.com/jotmaster/vscode-islands). Marat Gad Islands is an independent community project, distributed under the [MIT License](LICENSE).

@@ -1,38 +1,44 @@
 /* @settings
-name: Islands 2.1
+name: Marat Gad Islands
 id: islands-v2
 collapsed: false
 settings:
   - id: islands-layout
-    title: Цвет и панели
+    title: Color and layout
+    title.ru: Цвет и панели
     type: heading
     level: 1
     collapsed: false
   - id: islands-accent
-    title: Акцент
+    title: Accent
+    title.ru: Акцент
     type: class-select
     default: islands-blue
     options:
       - {label: Original Blue, value: islands-blue}
       - {label: Mint, value: islands-mint}
-      - {label: Свой цвет, value: islands-custom}
+      - {label: Custom / Свой цвет, value: islands-custom}
   - id: islands-color
-    title: Свой цвет
-    description: Яркость акцента подстраивается под фон.
+    title: Custom color
+    title.ru: Свой цвет
+    description: The accent adapts to the background to keep text readable.
+    description.ru: Яркость акцента подстраивается под фон.
     type: variable-themed-color
     format: hex
     default-light: '#145a8c'
     default-dark: '#79baff'
   - id: islands-density
-    title: Плотность интерфейса
+    title: Interface density
+    title.ru: Плотность интерфейса
     type: class-select
     default: islands-normal
     options:
-      - {label: Компактная, value: islands-compact}
-      - {label: Обычная, value: islands-normal}
-      - {label: Просторная, value: islands-comfortable}
+      - {label: Compact / Компактная, value: islands-compact}
+      - {label: Default / Обычная, value: islands-normal}
+      - {label: Roomy / Просторная, value: islands-comfortable}
   - id: islands-radius
-    title: Радиус углов, пикс.
+    title: Corner radius (px)
+    title.ru: Радиус углов, пикс.
     type: variable-number-slider
     default: 24
     min: 8
@@ -40,7 +46,8 @@ settings:
     step: 1
     format: px
   - id: islands-gap
-    title: Отступ между панелями, пикс.
+    title: Panel spacing (px)
+    title.ru: Отступ между панелями, пикс.
     type: variable-number-slider
     default: 12
     min: 0
@@ -48,99 +55,119 @@ settings:
     step: 1
     format: px
   - id: islands-glass
-    title: Яркость бликов, %
+    title: Glow intensity (%)
+    title.ru: Яркость бликов, %
     type: variable-number-slider
     default: 75
     min: 0
     max: 100
     step: 5
   - id: islands-editor
-    title: Заметки и навигация
+    title: Notes and navigation
+    title.ru: Заметки и навигация
     type: heading
     level: 1
     collapsed: false
   - id: islands-path
-    title: Путь к заметке
+    title: Note path
+    title.ru: Путь к заметке
     type: class-select
     default: islands-hover
     options:
-      - {label: Всегда, value: islands-always}
-      - {label: При наведении, value: islands-hover}
-      - {label: Скрыт, value: islands-hidden}
+      - {label: Always / Всегда, value: islands-always}
+      - {label: Hover / При наведении, value: islands-hover}
+      - {label: Hidden / Скрыт, value: islands-hidden}
   - id: islands-files
-    title: Иконки файлов и папок
+    title: File and folder icons
+    title.ru: Иконки файлов и папок
     type: class-toggle
     default: true
   - id: islands-headings
-    title: Цветные заголовки
+    title: Colored headings
+    title.ru: Цветные заголовки
     type: class-toggle
     default: true
   - id: islands-line
-    title: Подсветка текущей строки
+    title: Highlight the current line
+    title.ru: Подсветка текущей строки
     type: class-toggle
     default: true
   - id: islands-motion-group
-    title: Свет и движение
+    title: Light and motion
+    title.ru: Свет и движение
     type: heading
     level: 1
     collapsed: false
   - id: islands-motion
-    title: Анимации
+    title: Animations
+    title.ru: Анимации
     type: class-select
     default: islands-full
     options:
-      - {label: Выключены, value: islands-off}
-      - {label: Сдержанные, value: islands-subtle}
-      - {label: Полные, value: islands-full}
+      - {label: Off / Выключены, value: islands-off}
+      - {label: Subtle / Сдержанные, value: islands-subtle}
+      - {label: Full / Полные, value: islands-full}
   - id: islands-speed
-    title: Скорость анимаций, %
+    title: Animation speed (%)
+    title.ru: Скорость анимаций, %
     type: variable-number-slider
     default: 100
     min: 50
     max: 175
     step: 5
   - id: islands-tab-motion
-    title: Подсветка при смене вкладки
-    description: Короткий блик вдоль верхнего края активной вкладки.
+    title: Tab highlight
+    title.ru: Подсветка при смене вкладки
+    description: A short glint travels along the top of the selected tab.
+    description.ru: Короткий блик вдоль верхнего края активной вкладки.
     type: class-toggle
     default: true
   - id: islands-folder-motion
-    title: Раскрытие папок
+    title: Folder expansion
+    title.ru: Раскрытие папок
     type: class-toggle
     default: true
   - id: islands-panel-motion
-    title: Блик по краю активной панели
+    title: Active pane outline
+    title.ru: Блик по краю активной панели
     type: class-toggle
     default: true
   - id: islands-file-motion
-    title: Плавное выделение файла
+    title: File selection
+    title.ru: Плавное выделение файла
     type: class-toggle
     default: true
   - id: islands-control-motion
-    title: Нажатия кнопок и переключатели
+    title: Buttons and switches
+    title.ru: Нажатия кнопок и переключатели
     type: class-toggle
     default: true
   - id: islands-link-motion
-    title: Подчёркивание ссылок
+    title: Link underline
+    title.ru: Подчёркивание ссылок
     type: class-toggle
     default: true
   - id: islands-heading-motion
-    title: Подсветка при переходе к заголовку
-    description: Заголовок ненадолго выделяется при переходе из структуры или по ссылке на раздел.
+    title: Highlight the destination heading
+    title.ru: Подсветка при переходе к заголовку
+    description: Highlights the heading when you jump from the Outline or follow a section link.
+    description.ru: Заголовок ненадолго выделяется при переходе из структуры или по ссылке на раздел.
     type: class-toggle
     default: true
   - id: islands-aurora
     title: Aurora
-    description: Свет движется по краям панелей в полном режиме.
+    description: Light moves along pane edges in Full mode.
+    description.ru: Свет движется по краям панелей в полном режиме.
     type: class-toggle
     default: true
   - id: islands-glow
-    title: Свечение иконок
+    title: Icon glow
+    title.ru: Свечение иконок
     type: class-toggle
     default: true
 */
 
-/* Islands 2.1 • palette and standalone defaults */
+/* Marat Gad Islands • palette and standalone defaults */
 .theme-dark {
   --is-sea: #121216;
   --is-panel: #181a1d;
@@ -888,7 +915,7 @@ body:not(.is-mobile) .mod-settings .setting-group .setting-items {
 .mod-settings .setting-item-description { line-height: 1.45; }
 .mod-settings .setting-item-description a { color: var(--is-accent); }
 
-/* Style Settings. Scope the layout to Islands; keep plugin filtering and reset actions intact. */
+/* Style Settings. Keep filtering and reset actions available. */
 .vertical-tab-content:has([data-id="islands-v2"]) .setting-item:has(.style-settings-import) {
   background: transparent;
   padding: 0;
@@ -989,7 +1016,7 @@ body:not(.is-mobile) .mod-settings .setting-group .setting-items {
   --icon-size: 15px;
 }
 .setting-item[data-id^="islands-"] .extra-setting-button:hover { color: var(--is-accent); }
-.setting-item[data-id^="islands-"] .dropdown { min-width: 150px; }
+.setting-item[data-id^="islands-"] .dropdown { min-width: 150px; max-width: 100%; }
 .setting-item[data-id^="islands-"] input[type=range] { width: 124px; }
 body:not(.islands-custom) .style-settings-container .setting-item[data-id="islands-color"] { display: none; }
 .setting-item[data-id="islands-color"] .themed-color-wrapper {
@@ -1007,8 +1034,10 @@ body:not(.islands-custom) .style-settings-container .setting-item[data-id="islan
   background: var(--is-panel);
   box-shadow: inset 0 0 0 1px var(--background-modifier-border);
 }
-.setting-item[data-id="islands-color"] .themed-color-wrapper > .theme-light::before { content: "Светлая"; }
-.setting-item[data-id="islands-color"] .themed-color-wrapper > .theme-dark::before { content: "Тёмная"; }
+.setting-item[data-id="islands-color"] .themed-color-wrapper > .theme-light::before { content: "Light"; }
+.setting-item[data-id="islands-color"] .themed-color-wrapper > .theme-dark::before { content: "Dark"; }
+:lang(ru) .setting-item[data-id="islands-color"] .themed-color-wrapper > .theme-light::before { content: "Светлая"; }
+:lang(ru) .setting-item[data-id="islands-color"] .themed-color-wrapper > .theme-dark::before { content: "Тёмная"; }
 .setting-item[data-id="islands-color"] .pickr-reset > button {
   background: transparent;
   box-shadow: none;
@@ -1018,11 +1047,23 @@ body:not(.islands-custom) .style-settings-container .setting-item[data-id="islan
   height: auto;
 }
 .setting-item[data-id="islands-color"] .pickr-reset > button:hover { color: var(--text-normal); }
+body.is-mobile .setting-item[data-id^="islands-"] .setting-item-control {
+  align-items: center;
+  max-width: 100%;
+}
+body.is-mobile .setting-item[data-id^="islands-"] .extra-setting-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  height: 32px;
+}
 @container islands-preferences (width < 420px) {
   .style-settings-container .setting-item[data-id^="islands-"]:not(.setting-item-heading) {
     flex-wrap: wrap;
   }
   .setting-item[data-id^="islands-"] .setting-item-control:has(:is(.dropdown, input[type=range], .themed-color-wrapper)) {
+    min-width: 0;
     flex: 1 1 100%;
     justify-content: flex-start;
   }
@@ -1222,16 +1263,40 @@ body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
   }
   body:not(.islands-off) .notice { animation: islands-notify calc(.2s * var(--is-time)) ease-out; }
   body:not(.islands-off) .task-list-item-checkbox:checked { animation: islands-tick calc(.21s * var(--is-time)) ease-out; }
-  body:not(.islands-off,.islands-subtle):is(.islands-aurora, :not(.css-settings-manager))
+  body:not(.is-mobile,.islands-off,.islands-subtle):is(.islands-aurora, :not(.css-settings-manager))
   .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
     animation: islands-turn calc(20s * var(--is-time)) linear calc(var(--is-phase, 0s) * var(--is-time)) infinite;
   }
-  body:not(.islands-off,.islands-subtle) .workspace-ribbon .side-dock-actions
+  body:not(.is-mobile,.islands-off,.islands-subtle) .workspace-ribbon .side-dock-actions
   .clickable-icon:is(:hover, :focus-visible, .is-active, [aria-pressed=true]),
-  body:not(.islands-off,.islands-subtle) :is(.mod-primary-split,.mod-secondary-split)
+  body:not(.is-mobile,.islands-off,.islands-subtle) :is(.mod-primary-split,.mod-secondary-split)
   .workspace-tab-header.is-active .workspace-tab-header-inner {
     animation: islands-drop calc(.32s * var(--is-time)) ease-out,
       islands-breathe calc(3.8s * var(--is-time)) calc(.32s * var(--is-time)) ease-in-out infinite;
   }
   body:not(.is-focused):not(.is-mobile) .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before { animation-play-state: paused; }
 }
+
+/*
+MIT License
+
+Copyright (c) 2026 Gajimuradov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
