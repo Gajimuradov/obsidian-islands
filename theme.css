@@ -165,6 +165,99 @@ settings:
     title.ru: Свечение иконок
     type: class-toggle
     default: true
+  - id: islands-motion-navigation
+    type: heading
+    level: 2
+    title: Navigation and notes
+    title.ru: Навигация и заметки
+    collapsed: true
+  - id: islands-icon-motion
+    title: Lift toolbar icons on hover
+    title.ru: Подъём иконок при наведении
+    type: class-toggle
+    default: true
+  - id: islands-new-tab-motion
+    title: Expand new tabs
+    title.ru: Появление новой вкладки
+    type: class-toggle
+    default: true
+  - id: islands-note-motion
+    title: Fade in note views
+    title.ru: Появление заметки
+    description: Fade in the note when its editor or reading view appears.
+    description.ru: Заметка проявляется при появлении редактора или области чтения.
+    type: class-toggle
+    default: true
+  - id: islands-task-motion
+    title: Task checkmark and strikethrough
+    title.ru: Галочка и зачёркивание задачи
+    type: class-toggle
+    default: true
+  - id: islands-fold-motion
+    title: Folding indicators and lists
+    title.ru: Сворачивание разделов и списков
+    description: Highlights folded headings. Nested lists in reading view can also shrink and expand.
+    description.ru: Свёрнутый заголовок подсвечивается. Вложенные списки в режиме чтения плавно меняют высоту.
+    type: class-toggle
+    default: true
+  - id: islands-selection-motion
+    title: Fade in text selection
+    title.ru: Плавное выделение текста
+    type: class-toggle
+    default: true
+  - id: islands-motion-interface
+    type: heading
+    level: 2
+    title: Menus, search and colors
+    title.ru: Меню, поиск и цвета
+    collapsed: true
+  - id: islands-menu-motion
+    title: Open in-app menus
+    title.ru: Раскрытие меню Obsidian
+    description: System menus keep their own animation.
+    description.ru: Системные меню сохраняют свою анимацию.
+    type: class-toggle
+    default: true
+  - id: islands-search-motion
+    title: Fade in search results
+    title.ru: Появление результатов поиска
+    type: class-toggle
+    default: true
+  - id: islands-palette-motion
+    title: Smooth color scheme changes
+    title.ru: Плавная смена светлой и тёмной схем
+    type: class-toggle
+    default: true
+  - id: islands-motion-signature
+    type: heading
+    level: 2
+    title: Island effects
+    title.ru: Эффекты островов
+    collapsed: true
+  - id: islands-orbit-motion
+    title: Aurora Focus
+    description: A glint circles the focused pane in Full mode.
+    description.ru: В полном режиме блик пробегает по периметру активной панели.
+    type: class-toggle
+    default: true
+  - id: islands-liquid-motion
+    title: Liquid Selection
+    description: Glide between selected rows in supported desktop views.
+    description.ru: Подсветка перетекает между строками в поддерживаемых списках на компьютере.
+    type: class-toggle
+    default: true
+  - id: islands-ripple-motion
+    title: Glass Ripple
+    description: A ripple spreads from the center of the button when released.
+    description.ru: После нажатия из центра кнопки расходится световая волна.
+    type: class-toggle
+    default: true
+  - id: islands-lift-motion
+    title: Island Lift
+    description: Deepen the shadow of the active pane.
+    description.ru: Тень активной панели становится глубже.
+    type: class-toggle
+    default: true
 */
 
 /* Marat Gad Islands • palette and standalone defaults */
@@ -1070,7 +1163,41 @@ body.is-mobile .setting-item[data-id^="islands-"] .extra-setting-button {
   .setting-item[data-id^="islands-"] :is(.dropdown, input[type=range]) { flex: 1; min-width: 0; }
 }
 
+.style-settings-heading[data-id^="islands-motion-"][data-level="2"] {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--setting-items-divider-color);
+}
+.style-settings-heading[data-id^="islands-motion-"][data-level="2"] + .style-settings-container {
+  padding: 0 0 6px 12px;
+}
+
 /* Motion is scoped to this theme. Don't override plugin or native animations. */
+@property --islands-orbit {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --islands-flare {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --islands-wave {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 126%;
+}
+@property --islands-daylight {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --islands-selection {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
 @property --islands-angle {
   syntax: "<angle>";
   inherits: false;
@@ -1093,6 +1220,11 @@ body.is-mobile .setting-item[data-id^="islands-"] .extra-setting-button {
 }
 body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
 .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
+  --is-ambient-image: conic-gradient(from var(--islands-angle), transparent 3%, var(--is-accent) 15%,
+    transparent 27% 53%, var(--is-glint) 65%, transparent 77%);
+}
+body:not(.is-mobile):is(.islands-aurora, .islands-orbit-motion, :not(.css-settings-manager))
+.workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1100,8 +1232,7 @@ body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
   pointer-events: none;
   border-radius: inherit;
   z-index: 5;
-  background: conic-gradient(from var(--islands-angle), transparent 3%, var(--is-accent) 15%,
-    transparent 27% 53%, var(--is-glint) 65%, transparent 77%);
+  background-image: var(--is-orbit-image, none), var(--is-ambient-image, none);
   opacity: calc(.55 * var(--is-strength));
   mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
   mask-composite: exclude;
@@ -1124,7 +1255,7 @@ body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
   from { opacity: .2; translate: 14px 0; scale: .97; }
 }
 @keyframes islands-tick {
-  40% { scale: 1.16; }
+  40% { scale: var(--is-tick-size, 1.16); }
 }
 @keyframes islands-tab-light {
   from { opacity: 0; transform: scaleX(.18); }
@@ -1147,12 +1278,44 @@ body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
   0%, 24% { --islands-heading-tint: var(--is-heading-peak, 24%); }
   100% { --islands-heading-tint: 0%; }
 }
+@keyframes islands-orbit {
+  from { --islands-orbit: 0deg; --islands-flare: 0%; }
+  16% { --islands-flare: 92%; }
+  72% { --islands-flare: 66%; }
+  to { --islands-orbit: 360deg; --islands-flare: 0%; }
+}
+@keyframes islands-new-tab {
+  from { opacity: .48; scale: var(--is-new-width, .84) 1; }
+}
+@keyframes islands-menu {
+  from { opacity: .45; scale: var(--is-menu-scale, .965); }
+}
+@keyframes islands-note {
+  from { opacity: var(--is-note-start, .68); }
+}
+@keyframes islands-strike {
+  from { text-decoration-color: transparent; }
+}
+@keyframes islands-crease {
+  from { background-color: var(--is-wash); }
+}
 @media (prefers-reduced-motion: no-preference) {
+  body:not(.islands-off):is(.islands-palette-motion, :not(.css-settings-manager)) {
+    --is-palette-time: calc(.24s * var(--is-time));
+  }
   body {
     --is-quick: calc(.18s * var(--is-time));
     --is-spring: cubic-bezier(.22, 1.45, .4, 1);
   }
   body.islands-subtle {
+    --is-icon-rise: -1px;
+    --is-new-width: 1;
+    --is-menu-scale: 1;
+    --is-note-start: .86;
+    --is-tick-size: 1.04;
+    --is-lift: 5%;
+    --is-ripple-strength: 6%;
+    --is-veil-strength: .5;
     --is-folder-shift: 0px;
     --is-focus-light: 28%;
     --is-heading-peak: 15%;
@@ -1195,11 +1358,12 @@ body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
   body:not(.islands-off):is(.islands-control-motion, :not(.css-settings-manager))
   :is(.modal, .prompt, .workspace, .notice)
   :is(button, .view-actions .clickable-icon, .nav-buttons-container .clickable-icon, .setting-item-control .clickable-icon):not(:disabled, .is-disabled, [aria-disabled=true]) {
-    transition: scale var(--is-quick) var(--is-spring), background-color var(--is-quick) ease;
+    --is-press-transition: scale var(--is-quick) var(--is-spring), background-color var(--is-quick) ease;
+    --is-press-down: scale calc(.065s * var(--is-time)) ease-out, background-color calc(.065s * var(--is-time)) ease-out;
+    transition: var(--is-press-transition);
     &:active {
       scale: var(--is-press-scale, .95);
-      transition-duration: calc(.065s * var(--is-time));
-      transition-timing-function: ease-out;
+      transition: var(--is-press-down);
     }
   }
   /* Keep the native thumb distance for small, standard and RTL switches. */
@@ -1262,10 +1426,214 @@ body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
     animation: islands-emerge calc(.16s * var(--is-time)) ease-out;
   }
   body:not(.islands-off) .notice { animation: islands-notify calc(.2s * var(--is-time)) ease-out; }
-  body:not(.islands-off) .task-list-item-checkbox:checked { animation: islands-tick calc(.21s * var(--is-time)) ease-out; }
+  /* Move the glyph only. Hit areas and tab measurements stay fixed. */
+  @media (hover: hover) {
+    body:not(.is-mobile, .islands-off):is(.islands-icon-motion, :not(.css-settings-manager))
+    :is(.view-actions, .nav-buttons-container, .workspace-ribbon, .sidebar-toggle-button)
+    .clickable-icon:not(.is-disabled, [aria-disabled=true]) {
+      & > svg { transition: translate var(--is-quick) var(--is-spring), filter var(--is-quick) ease; }
+      &:is(:hover, :focus-visible) > svg { translate: 0 var(--is-icon-rise, -2px); }
+    }
+    body:not(.is-mobile, .islands-off):is(.islands-icon-motion, :not(.css-settings-manager)):is(.islands-glow, :not(.css-settings-manager))
+    :is(.view-actions, .nav-buttons-container, .workspace-ribbon, .sidebar-toggle-button)
+    .clickable-icon:not(.is-disabled, [aria-disabled=true]):is(:hover, :focus-visible) > svg {
+      filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--is-accent) 48%, transparent));
+    }
+  }
+  body:not(.is-mobile, .islands-off):is(.islands-new-tab-motion, :not(.css-settings-manager))
+  .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container
+  .workspace-tab-header .workspace-tab-header-inner {
+    transform-origin: left center;
+    &:dir(rtl) { transform-origin: right center; }
+    animation: islands-new-tab var(--is-quick) ease-out;
+  }
+  /* Animate a mounted view, never individual editor lines or recycled paragraphs. */
+  body:not(.islands-off):is(.islands-note-motion, :not(.css-settings-manager))
+  .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-reading-view, .markdown-source-view) {
+    animation: islands-note calc(.15s * var(--is-time)) ease-out;
+  }
+
+  /* Keep the native line decoration, including on wrapped text and links. */
+  body:not(.islands-off):is(.islands-task-motion, :not(.css-settings-manager)) {
+    & .task-list-item-checkbox:checked {
+      animation: islands-tick calc(.21s * var(--is-time)) ease-out;
+    }
+    & :is(.markdown-rendered li.task-list-item, .markdown-source-view.mod-cm6 .HyperMD-task-line) {
+      transition: text-decoration-color var(--is-quick) ease, color var(--is-quick) ease;
+      &[data-task=" "] { text-decoration-color: transparent; }
+      &[data-task="x" i] {
+        text-decoration-color: currentColor;
+        animation: islands-strike var(--is-quick) ease-out;
+      }
+    }
+  }
+
+  /* Obsidian removes folded heading sections and virtualizes editor lines. */
+  body:not(.islands-off):is(.islands-fold-motion, :not(.css-settings-manager)) {
+    & :is(.markdown-preview-view, .markdown-source-view) :is(.collapse-indicator, .callout-fold) svg.svg-icon {
+      transition: transform var(--is-quick) var(--is-spring), color var(--is-quick) ease;
+    }
+    & :is(.markdown-preview-view .is-collapsed > :is(h1,h2,h3,h4,h5,h6), .markdown-source-view .cm-foldPlaceholder) {
+      animation: islands-crease calc(.32s * var(--is-time)) ease-out;
+    }
+    & .callout.is-collapsible .callout-content {
+      transition: opacity var(--is-quick) ease;
+      @starting-style { opacity: .6; }
+    }
+    & .callout.is-collapsed .callout-content { opacity: .6; }
+    @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+      & .markdown-preview-view.allow-fold-lists li:has(> .list-collapse-indicator) > :is(ul, ol) {
+        interpolate-size: allow-keywords;
+        transition: height var(--is-quick) ease-out, opacity var(--is-quick) ease,
+          display var(--is-quick) allow-discrete;
+        overflow: clip;
+        @starting-style { height: 0; opacity: .4; }
+      }
+      & .markdown-preview-view.allow-fold-lists li.is-collapsed:has(> .list-collapse-indicator) > :is(ul, ol) {
+        height: 0;
+        opacity: .4;
+      }
+    }
+  }
+  /* The editor draws selection rectangles. Reading view uses native selection. */
+  body:not(.islands-off):is(.islands-selection-motion, :not(.css-settings-manager)) {
+    & .markdown-source-view.mod-cm6 .cm-selectionBackground {
+      transition: opacity calc(.1s * var(--is-time)) ease-out;
+      @starting-style { opacity: .65; }
+    }
+    /* Start the fade on release so it also works after a long drag. */
+    & .markdown-preview-view {
+      transition: --islands-selection calc(.12s * var(--is-time)) ease-out;
+      &:active {
+        --islands-selection: 72%;
+        transition-duration: 0s;
+      }
+    }
+    & .markdown-preview-view ::selection {
+      background-color: color-mix(in srgb, var(--text-selection) var(--islands-selection), transparent);
+    }
+  }
+
+  /* Native operating-system menus remain under system control. */
+  body:not(.is-mobile, .islands-off):is(.islands-menu-motion, :not(.css-settings-manager)) .menu:not(.mod-sheet) {
+    transform-origin: top left;
+    animation: islands-menu calc(.14s * var(--is-time)) ease-out;
+    &:dir(rtl) { transform-origin: top right; }
+  }
+  body:not(.islands-off):is(.islands-search-motion, :not(.css-settings-manager))
+  .workspace-leaf-content[data-type="search"] .search-result {
+    animation: islands-note calc(.14s * var(--is-time)) ease-out;
+  }
+  /* Obsidian suppresses transitions on descendants during a scheme change.
+     Fade a tint over the new palette without interpolating text through grey. */
+  body:is(.theme-dark, .theme-light):not(.islands-off):is(.islands-palette-motion, :not(.css-settings-manager))
+  .app-container::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-modal);
+    pointer-events: none;
+    background-color: white;
+    opacity: calc(.105 * var(--islands-daylight) * var(--is-veil-strength, 1));
+    transition: --islands-daylight var(--is-palette-time) ease-out;
+  }
+  body.theme-light:not(.islands-off):is(.islands-palette-motion, :not(.css-settings-manager))
+  .app-container::after {
+    --islands-daylight: 1;
+    background-color: #111318;
+    opacity: calc(.26 * (1 - var(--islands-daylight)) * var(--is-veil-strength, 1));
+  }
+
+  /* The focus sweep is independent of the continuous Aurora rotation. */
+  body:not(.is-mobile, .islands-off, .islands-subtle):is(.islands-orbit-motion, :not(.css-settings-manager))
+  .workspace-tabs.mod-active:not(.mod-stacked) > .workspace-tab-container::before {
+    --is-orbit-image: conic-gradient(from var(--islands-orbit),
+      transparent 72%, color-mix(in srgb, var(--is-accent) var(--islands-flare), transparent) 92%, transparent);
+    --is-orbit-run: islands-orbit calc(.78s * var(--is-time)) ease-in-out;
+  }
+  body:not(.islands-off):is(.islands-liquid-motion, :not(.css-settings-manager))
+  :is(.suggestion-item, .vertical-tab-nav-item, .menu-item:not(.is-warning),
+      .workspace-leaf-content[data-type="outline"] .tree-item-self, .search-result-file-match) {
+    transition: background-color var(--is-quick) ease, box-shadow var(--is-quick) ease,
+      border-radius var(--is-quick) ease, color var(--is-quick) ease;
+    &:is(.is-selected, .is-active, .selected, .has-focus) {
+      background-color: var(--is-wash);
+      background-image: none;
+      border-radius: var(--nav-item-radius);
+    }
+  }
+  /* Scope each anchor to its own scroll surface. Use only a translucent overlay:
+     the selected row remains visible and keyboard focus never waits for the glide. */
+  @supports (anchor-scope: --islands-row) and (top: anchor(top)) {
+    body:not(.is-mobile, .islands-off, .islands-subtle):is(.islands-liquid-motion, :not(.css-settings-manager))
+    :is(.nav-files-container, .prompt-results, .suggestion-container .suggestion, .menu .menu-scroll,
+        .workspace-leaf-content[data-type="outline"] > .view-content, .mod-settings .vertical-tab-header-group-container) {
+      position: relative;
+      anchor-scope: --islands-row;
+      & :is(.nav-file-title.is-active, .suggestion-item.is-selected, .menu-item.selected:not(.is-warning),
+            .tree-item-self.is-active:not(.nav-file-title), .vertical-tab-nav-item.is-active) {
+        anchor-name: --islands-row;
+      }
+      /* One moving rim instead of stacked borders on adjacent rows. */
+      & :is(.suggestion-item, .menu-item:not(.is-warning), .vertical-tab-nav-item) {
+        box-shadow: none;
+        &:is(.is-selected, .selected, .is-active) {
+          background-color: color-mix(in srgb, var(--is-accent) 6%, transparent);
+        }
+      }
+      &:has(.nav-file-title.is-active, .suggestion-item.is-selected, .menu-item.selected:not(.is-warning),
+            .tree-item-self.is-active, .vertical-tab-nav-item.is-active)::after {
+        content: "";
+        position: absolute;
+        position-anchor: --islands-row;
+        position-visibility: anchors-visible;
+        top: anchor(top, 0px);
+        left: anchor(left, 0px);
+        width: anchor-size(width, 0px);
+        height: anchor-size(height, 0px);
+        z-index: 1;
+        pointer-events: none;
+        border-radius: var(--nav-item-radius);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--is-accent) 12%, transparent);
+        background: linear-gradient(105deg, color-mix(in srgb, var(--is-accent) 9%, transparent),
+          color-mix(in srgb, var(--is-glint) 5%, transparent));
+        transition: top var(--is-quick) cubic-bezier(.22,.85,.29,1),
+          left var(--is-quick) ease-out, width var(--is-quick) ease-out, height var(--is-quick) ease-out;
+      }
+    }
+  }
+
+  /* A transparent resting frame allows repeated presses without JS or timers. */
+  body:not(.islands-off):is(.islands-ripple-motion, :not(.css-settings-manager))
+  :is(.modal, .prompt, .workspace, .notice)
+  :is(button:not(.pcr-button, [style*="background"], .color-input, .dropdown), .view-actions .clickable-icon, .nav-buttons-container .clickable-icon,
+      .setting-item-control .clickable-icon):not(:disabled, .is-disabled, [aria-disabled=true]) {
+    background-image: radial-gradient(ellipse farthest-corner,
+      transparent calc(var(--islands-wave) - 24%),
+      color-mix(in srgb, currentColor var(--is-ripple-strength, 20%), transparent) calc(var(--islands-wave) - 12%),
+      transparent var(--islands-wave));
+    transition: --islands-wave calc(.34s * var(--is-time)) ease-out, var(--is-press-transition, background-color 0s);
+    &:active {
+      --islands-wave: 0%;
+      transition: --islands-wave 0s, var(--is-press-down, background-color 0s);
+    }
+  }
+  body:not(.is-mobile, .islands-off):is(.islands-lift-motion, :not(.css-settings-manager))
+  .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+    transition: box-shadow var(--is-quick) ease;
+  }
+  body:not(.is-mobile, .islands-off):is(.islands-lift-motion, :not(.css-settings-manager))
+  .workspace-tabs.mod-active:not(.mod-stacked) > .workspace-tab-container {
+    box-shadow: var(--is-shadow), 0 4px 12px color-mix(in srgb, var(--is-accent) var(--is-lift, 10%), transparent);
+  }
+
   body:not(.is-mobile,.islands-off,.islands-subtle):is(.islands-aurora, :not(.css-settings-manager))
   .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
-    animation: islands-turn calc(20s * var(--is-time)) linear calc(var(--is-phase, 0s) * var(--is-time)) infinite;
+    --is-ambient-run: islands-turn calc(20s * var(--is-time)) linear calc(var(--is-phase, 0s) * var(--is-time)) infinite;
+  }
+  body:not(.is-mobile, .islands-off, .islands-subtle):is(.islands-aurora, .islands-orbit-motion, :not(.css-settings-manager))
+  .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
+    animation: var(--is-ambient-run, none), var(--is-orbit-run, none);
   }
   body:not(.is-mobile,.islands-off,.islands-subtle) .workspace-ribbon .side-dock-actions
   .clickable-icon:is(:hover, :focus-visible, .is-active, [aria-pressed=true]),
