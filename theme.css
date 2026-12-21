@@ -1,5 +1,5 @@
 /* @settings
-name: Islands 2.0
+name: Islands 2.1
 id: islands-v2
 collapsed: false
 settings:
@@ -140,7 +140,7 @@ settings:
     default: true
 */
 
-/* Islands 2.0 • palette and standalone defaults */
+/* Islands 2.1 • palette and standalone defaults */
 .theme-dark {
   --is-sea: #121216;
   --is-panel: #181a1d;
