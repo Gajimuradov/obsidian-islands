@@ -2,7 +2,7 @@
 
 A light and dark theme for Obsidian. The active tab joins the editor, while the file explorer, graph and outline sit in separate rounded panels. Warm headings and a brief highlight help you find your place after jumping to a section.
 
-**[Download 2.1.1 (ZIP)](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.1.1/Marat-Gad-Islands-2.1.1.zip)** · [Русская версия](README.ru.md) · [Settings](#settings) · [Release notes](https://github.com/Gajimuradov/obsidian-islands/releases/tag/2.1.1)
+**[Download 2.2.0 (ZIP)](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.2.0/Marat-Gad-Islands-2.2.0.zip)** · [Русская версия](README.ru.md) · [Settings](#settings) · [Release notes](https://github.com/Gajimuradov/obsidian-islands/releases/tag/2.2.0)
 
 | Dark | Light |
 | :---: | :---: |
@@ -12,11 +12,7 @@ Open either screenshot for a closer look. Both show the desktop layout in Obsidi
 
 ## Install from GitHub
 
-**Want the 13 new animations?** They are on `main` and are not included in the 2.1.1 release. Download the [source ZIP](https://github.com/Gajimuradov/obsidian-islands/archive/refs/heads/main.zip), extract it and copy only `theme.css` and `manifest.json` into the **Marat Gad Islands** folder shown below. Create the folder if needed.
-
-**For the stable release**, follow these steps.
-
-1. Download [Marat-Gad-Islands-2.1.1.zip](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.1.1/Marat-Gad-Islands-2.1.1.zip) and extract it.
+1. Download [Marat-Gad-Islands-2.2.0.zip](https://github.com/Gajimuradov/obsidian-islands/releases/download/2.2.0/Marat-Gad-Islands-2.2.0.zip) and extract it.
 2. In your vault, open **Settings → Appearance** and click the folder icon next to **Themes**.
 3. Copy the extracted **Marat Gad Islands** folder into the themes folder.
 4. Select **Marat Gad Islands** in **Appearance**. Choose **Light**, **Dark** or **Adapt to system** as the base color scheme.
@@ -49,7 +45,7 @@ For custom colors, set **Accent** to **Custom**. The theme adjusts the brightnes
 
 ### Motion
 
-Open **Style Settings → Marat Gad Islands → Light and motion**. The first seven switches are available in 2.1.1. The version on `main` adds 13 more in three expandable groups. All 20 effects are enabled by default.
+Open **Style Settings → Marat Gad Islands → Light and motion**. All 20 effects are enabled by default. Expand the three groups below the first seven switches to find the 13 new effects in 2.2.0.
 
 | Action | Feedback |
 | --- | --- |
@@ -70,7 +66,7 @@ Open **Style Settings → Marat Gad Islands → Light and motion**. The first se
 | Open a note | A new reading or editing view fades in. Reusing the same view may skip the fade. |
 | Complete a task | The checkmark pops and the strikethrough fades in. |
 | Fold a section or list | The arrow turns and the folded heading briefly lights up. Nested lists in reading view animate their height where supported. Obsidian hides heading contents immediately. |
-| Select text | Selection fades in as the editor draws it, or when you release the mouse in reading view. |
+| Select text | Selection fades in as the editor draws it. In reading view, releasing the mouse triggers a fade in the block where the selection started. |
 
 #### Menus, search and colors
 
@@ -89,7 +85,7 @@ Open **Style Settings → Marat Gad Islands → Light and motion**. The first se
 | **Glass Ripple** | A ring spreads from the center of the button when you release it. |
 | **Island Lift** | The active pane casts a deeper shadow. |
 
-The pane effects and moving row highlight are desktop features.
+The pane effects and moving row highlight are desktop features. Aurora rotates a single gradient behind each pane. Rotation and icon pulses pause when the window loses focus.
 
 #### Mode and speed
 
