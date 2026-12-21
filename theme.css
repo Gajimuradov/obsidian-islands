@@ -92,6 +92,43 @@ settings:
       - {label: Выключены, value: islands-off}
       - {label: Сдержанные, value: islands-subtle}
       - {label: Полные, value: islands-full}
+  - id: islands-speed
+    title: Скорость анимаций, %
+    type: variable-number-slider
+    default: 100
+    min: 50
+    max: 175
+    step: 5
+  - id: islands-tab-motion
+    title: Подсветка при смене вкладки
+    description: Короткий блик вдоль верхнего края активной вкладки.
+    type: class-toggle
+    default: true
+  - id: islands-folder-motion
+    title: Раскрытие папок
+    type: class-toggle
+    default: true
+  - id: islands-panel-motion
+    title: Блик по краю активной панели
+    type: class-toggle
+    default: true
+  - id: islands-file-motion
+    title: Плавное выделение файла
+    type: class-toggle
+    default: true
+  - id: islands-control-motion
+    title: Нажатия кнопок и переключатели
+    type: class-toggle
+    default: true
+  - id: islands-link-motion
+    title: Подчёркивание ссылок
+    type: class-toggle
+    default: true
+  - id: islands-heading-motion
+    title: Подсветка при переходе к заголовку
+    description: Заголовок ненадолго выделяется при переходе из структуры или по ссылке на раздел.
+    type: class-toggle
+    default: true
   - id: islands-aurora
     title: Aurora
     description: Свет движется по краям панелей в полном режиме.
@@ -202,6 +239,7 @@ body {
   --islands-gap: 12px;
   --islands-radius: 24px;
   --islands-glass: 75;
+  --is-time: calc(100 / var(--islands-speed, 100));
   --is-gap: calc(var(--islands-gap) / 2);
   --is-radius: var(--islands-radius);
   --is-strength: calc(var(--islands-glass) / 100);
@@ -483,8 +521,19 @@ body {
   --is-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z'/%3E%3C/svg%3E");
   --is-picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' d='M1 2h14v12H1zM1 12l4-4 3 3 3-4 4 5'/%3E%3Ccircle cx='5' cy='5' r='1.4'/%3E%3C/svg%3E");
 }
-.nav-folder-title { --is-symbol: var(--is-folder); --is-tint: var(--is-gold); }
-.is-collapsed > .nav-folder-title { --is-tint: var(--text-faint); }
+/* Draw at the rendered size on light surfaces. The extra flap marks an open folder. */
+.theme-light .nav-files-container {
+  --is-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round' d='M8 1H3.5Q2 1 2 2.5v9Q2 13 3.5 13h7q1.5 0 1.5-1.5V5L8 1Zm0 0v4h4M4.5 7.5h5m-5 2.5H8'/%3E%3C/svg%3E");
+  --is-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round' d='M1 3.5Q1 2 2.5 2H5l1.5 1.5h5Q13 3.5 13 5v5.5q0 1.5-1.5 1.5h-9Q1 12 1 10.5Z'/%3E%3C/svg%3E");
+  --is-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round' d='M1 11V3.5Q1 2 2.5 2H5l1.5 1.5h4Q12 3.5 12 5v1M1 11l1.5-5H13l-1.5 5q-.3 1-1.5 1H2q-1 0-1-1Z'/%3E%3C/svg%3E");
+  --is-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round' d='M1.5 1.5h11v11h-11zM1.5 5.5h11M5.5 5.5v7'/%3E%3C/svg%3E");
+  --is-picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round' d='M1 3.5Q1 2 2.5 2h9Q13 2 13 3.5v7q0 1.5-1.5 1.5h-9Q1 12 1 10.5ZM1 10l3-3 2 2 3.5-3.5L13 9'/%3E%3Ccircle cx='4.5' cy='4.5' r='1'/%3E%3C/svg%3E");
+  --is-tint: color-mix(in srgb, var(--is-accent) 30%, var(--text-faint));
+  --is-file-glow: .08;
+}
+.theme-light :where(.nav-file-title:is(.is-active, .has-focus, :hover)) { --is-tint: var(--is-accent); }
+.nav-folder-title { --is-symbol: var(--is-folder-open, var(--is-folder)); --is-tint: var(--is-gold); }
+.is-collapsed > .nav-folder-title { --is-symbol: var(--is-folder); --is-tint: var(--text-faint); }
 .nav-file-title:is([data-path$=".canvas"],[data-path$=".base"]) { --is-symbol: var(--is-grid); --is-tint: var(--is-glint); }
 .nav-file-title:is([data-path$=".png" i],[data-path$=".jpg" i],[data-path$=".jpeg" i],[data-path$=".webp" i],[data-path$=".svg" i]) { --is-symbol: var(--is-picture); --is-tint: var(--is-mint); }
 .nav-file-title[data-path$=".pdf" i] { --is-tint: var(--text-error); }
@@ -503,7 +552,7 @@ body:is(.islands-glow, :not(.css-settings-manager)) .workspace-tab-header.is-act
   filter: drop-shadow(0 0 3px color-mix(in srgb, var(--is-accent) 50%, transparent));
 }
 body:is(.islands-glow, :not(.css-settings-manager)):is(.islands-files, :not(.css-settings-manager))
-.nav-files-container :is(.nav-file-title,.nav-folder-title)::after {
+.nav-files-container :is(.nav-file-title,.nav-folder-title):where(.theme-dark *, :hover, .is-active, .has-focus)::after {
   /* Share the glyph's flex position, including nested folder indentation. */
   content: "";
   order: -1;
@@ -514,10 +563,15 @@ body:is(.islands-glow, :not(.css-settings-manager)):is(.islands-files, :not(.css
   border-radius: 50%;
   background: var(--is-tint, var(--is-blue));
   filter: blur(4px);
-  opacity: .25;
+  opacity: var(--is-file-glow, .25);
   pointer-events: none;
 }
 body:not(.is-mobile) ::-webkit-scrollbar-thumb { border-radius: 999px; }
+/* Reserve space for the case toggle before the search field has a value. */
+.global-search-input-container.search-input-container input:placeholder-shown {
+  padding-inline-end: 34px;
+  text-overflow: ellipsis;
+}
 .tree-item-flair, .search-result-count, .workspace-tab-header-status-icon .badge {
   border-radius: 99px;
   background: var(--is-wash);
@@ -981,6 +1035,21 @@ body:not(.islands-custom) .style-settings-container .setting-item[data-id="islan
   inherits: false;
   initial-value: 25deg;
 }
+@property --islands-link-progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --islands-heading-tint {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --islands-file-fill {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
 body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
 .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
   content: "";
@@ -1016,26 +1085,153 @@ body:not(.is-mobile):is(.islands-aurora, :not(.css-settings-manager))
 @keyframes islands-tick {
   40% { scale: 1.16; }
 }
+@keyframes islands-tab-light {
+  from { opacity: 0; transform: scaleX(.18); }
+  30% { opacity: 1; }
+  to { opacity: 0; transform: scaleX(1); }
+}
+@keyframes islands-tab-fade {
+  from { opacity: .55; }
+  to { opacity: 0; }
+}
+@keyframes islands-folder-in {
+  from { opacity: .35; translate: 0 var(--is-folder-shift, -3px); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes islands-panel-focus {
+  0%, 100% { outline-color: transparent; }
+  22% { outline-color: color-mix(in srgb, var(--is-accent) var(--is-focus-light, 52%), transparent); }
+}
+@keyframes islands-heading-flash {
+  0%, 24% { --islands-heading-tint: var(--is-heading-peak, 24%); }
+  100% { --islands-heading-tint: 0%; }
+}
 @media (prefers-reduced-motion: no-preference) {
+  body {
+    --is-quick: calc(.18s * var(--is-time));
+    --is-spring: cubic-bezier(.22, 1.45, .4, 1);
+  }
+  body.islands-subtle {
+    --is-folder-shift: 0px;
+    --is-focus-light: 28%;
+    --is-heading-peak: 15%;
+    --is-press-scale: .98;
+    --is-spring: ease-out;
+    --is-tab-motion: islands-tab-fade var(--is-quick) ease-out;
+  }
+
+  /* The file explorer measures and animates height itself. */
+  body:not(.islands-off):is(.islands-folder-motion, :not(.css-settings-manager))
+  .nav-files-container .nav-folder:not(.mod-root, .is-collapsed) > .nav-folder-children {
+    animation: islands-folder-in var(--is-quick) ease-out;
+  }
+  body:not(.islands-off):is(.islands-folder-motion, :not(.css-settings-manager))
+  .nav-folder-title .collapse-icon svg.svg-icon {
+    transition: transform var(--is-quick) var(--is-spring);
+  }
+
+  /* The outer rim already sits above opaque views and below the tab. */
+  body:not(.is-mobile, .islands-off):is(.islands-panel-motion, :not(.css-settings-manager))
+  .workspace-tabs.mod-active:not(.mod-stacked) > .workspace-tab-container::after {
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    animation: islands-panel-focus calc(.55s * var(--is-time)) ease-out;
+  }
+
+  body:not(.islands-off):is(.islands-file-motion, :not(.css-settings-manager))
+  .nav-files-container .nav-file-title {
+    transition: --islands-file-fill var(--is-quick) ease-out, color var(--is-quick) ease,
+      box-shadow var(--is-quick) ease, background-color var(--is-quick) ease;
+  }
+  body:not(.islands-off):is(.islands-file-motion, :not(.css-settings-manager))
+  .nav-files-container .nav-file-title.is-active {
+    --islands-file-fill: 100%;
+    background-image: linear-gradient(135deg,
+      color-mix(in srgb, var(--is-wash) var(--islands-file-fill), transparent),
+      color-mix(in srgb, var(--background-modifier-hover) var(--islands-file-fill), transparent));
+  }
+
+  body:not(.islands-off):is(.islands-control-motion, :not(.css-settings-manager))
+  :is(.modal, .prompt, .workspace, .notice)
+  :is(button, .view-actions .clickable-icon, .nav-buttons-container .clickable-icon, .setting-item-control .clickable-icon):not(:disabled, .is-disabled, [aria-disabled=true]) {
+    transition: scale var(--is-quick) var(--is-spring), background-color var(--is-quick) ease;
+    &:active {
+      scale: var(--is-press-scale, .95);
+      transition-duration: calc(.065s * var(--is-time));
+      transition-timing-function: ease-out;
+    }
+  }
+  /* Keep the native thumb distance for small, standard and RTL switches. */
+  body:not(.islands-off):is(.islands-control-motion, :not(.css-settings-manager))
+  .setting-item .checkbox-container:not(.is-disabled)::after {
+    transition: transform calc(.24s * var(--is-time)) var(--is-spring),
+      width var(--is-quick), height var(--is-quick), margin-top var(--is-quick),
+      left var(--is-quick), opacity var(--is-quick);
+  }
+
+  /* Border images leave external-link icons and search backgrounds intact. */
+  body:not(.is-mobile, .islands-off):is(.islands-link-motion, :not(.css-settings-manager))
+  :is(.markdown-rendered a:is(.internal-link, .external-link),
+    .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline) {
+    --link-decoration-hover: none;
+    --link-external-decoration: none;
+    --link-external-decoration-hover: none;
+    border-image: linear-gradient(to right, currentColor var(--islands-link-progress), transparent 0) 0 0 1 / 0 0 1px;
+    transition: --islands-link-progress var(--is-quick) ease-out;
+  }
+  body:not(.is-mobile, .islands-off):is(.islands-link-motion, :not(.css-settings-manager))
+  :is(.markdown-rendered a:is(.internal-link, .external-link),
+    .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline):is(:hover, :focus-visible) {
+    --islands-link-progress: 100%;
+  }
+
+  /* Reading view flashes a section, CodeMirror flashes a mark inside a heading. */
+  body:not(.islands-off):is(.islands-heading-motion, :not(.css-settings-manager))
+  :is(.markdown-preview-view .is-flashing:is(.el-h1,.el-h2,.el-h3,.el-h4,.el-h5,.el-h6,h1,h2,h3,h4,h5,h6),
+    .markdown-source-view .HyperMD-header .is-flashing,
+    .markdown-source-view .HyperMD-header.is-flashing) {
+    --highlight-background: color-mix(in srgb, var(--is-accent) var(--islands-heading-tint), transparent);
+    mix-blend-mode: normal;
+    transition: none;
+    animation: islands-heading-flash calc(1.05s * var(--is-time)) ease-out;
+  }
+
+  /* Animate a separate highlight so the tab stays joined to the editor. */
+  body:not(.is-mobile, .islands-off):is(.islands-tab-motion, :not(.css-settings-manager))
+  .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container
+  .workspace-tab-header.is-active:not(:only-child) .workspace-tab-header-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--tab-radius-active) auto;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      linear-gradient(90deg, transparent, var(--is-accent) 40% 60%, transparent) top / 100% 2px no-repeat,
+      radial-gradient(ellipse at top, color-mix(in srgb, var(--is-accent) 18%, transparent), transparent 70%);
+    animation: var(--is-tab-motion, islands-tab-light calc(.36s * var(--is-time)) ease-out);
+  }
   body:not(.islands-off) :is(.nav-file-title, .nav-folder-title, .workspace-ribbon .clickable-icon,
       .suggestion-item, .status-bar, .workspace-tab-header-inner-close-button, .view-header-title-parent) {
-    transition: background-color .18s ease, box-shadow .18s ease, color .2s ease, opacity .28s ease;
+    transition: background-color var(--is-quick) ease, box-shadow var(--is-quick) ease,
+      color calc(.2s * var(--is-time)) ease, opacity calc(.28s * var(--is-time)) ease;
   }
-  body:not(.islands-off) ::-webkit-scrollbar-thumb { transition: background-color .3s ease; }
+  body:not(.islands-off) ::-webkit-scrollbar-thumb { transition: background-color calc(.3s * var(--is-time)) ease; }
   body:not(.islands-off) :is(.prompt, .modal, .suggestion-container, .popover.hover-popover) {
-    animation: islands-emerge .16s ease-out;
+    animation: islands-emerge calc(.16s * var(--is-time)) ease-out;
   }
-  body:not(.islands-off) .notice { animation: islands-notify .2s ease-out; }
-  body:not(.islands-off) .task-list-item-checkbox:checked { animation: islands-tick .21s ease-out; }
+  body:not(.islands-off) .notice { animation: islands-notify calc(.2s * var(--is-time)) ease-out; }
+  body:not(.islands-off) .task-list-item-checkbox:checked { animation: islands-tick calc(.21s * var(--is-time)) ease-out; }
   body:not(.islands-off,.islands-subtle):is(.islands-aurora, :not(.css-settings-manager))
   .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before {
-    animation: islands-turn 20s linear var(--is-phase, 0s) infinite;
+    animation: islands-turn calc(20s * var(--is-time)) linear calc(var(--is-phase, 0s) * var(--is-time)) infinite;
   }
   body:not(.islands-off,.islands-subtle) .workspace-ribbon .side-dock-actions
   .clickable-icon:is(:hover, :focus-visible, .is-active, [aria-pressed=true]),
   body:not(.islands-off,.islands-subtle) :is(.mod-primary-split,.mod-secondary-split)
   .workspace-tab-header.is-active .workspace-tab-header-inner {
-    animation: islands-drop .32s ease-out, islands-breathe 3.8s .32s ease-in-out infinite;
+    animation: islands-drop calc(.32s * var(--is-time)) ease-out,
+      islands-breathe calc(3.8s * var(--is-time)) calc(.32s * var(--is-time)) ease-in-out infinite;
   }
   body:not(.is-focused):not(.is-mobile) .workspace-tabs:not(.mod-stacked) > .workspace-tab-container::before { animation-play-state: paused; }
 }
